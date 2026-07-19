@@ -132,23 +132,23 @@ git commit -m "feat: establish TYPEFIELD foundation"
 - Produces: `PixelBuffer`, `ToneSettings`, `GridSample`, `relativeLuminance()`, `applyTone()`, and `sampleGrid()`.
 - Consumes: plain `Uint8ClampedArray` pixel data, with no browser globals.
 
-- [ ] **Step 1: Write failing luminance tests**
+- [x] **Step 1: Write failing luminance tests**
 
 Cover pure black, pure white, transparent pixels composited onto paper-white, contrast around midpoint, gamma behavior, and clamping to `[0, 1]`.
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Expected: FAIL because `engine/luminance.ts` does not exist.
 
-- [ ] **Step 3: Implement minimal luminance functions**
+- [x] **Step 3: Implement minimal luminance functions**
 
 Use sRGB linearization and Rec. 709 coefficients `0.2126`, `0.7152`, and `0.0722`. Composite alpha against a configurable background luminance before tone adjustment.
 
-- [ ] **Step 4: Verify GREEN**
+- [x] **Step 4: Verify GREEN**
 
 Run only `engine/luminance.test.ts` and expect all cases to pass.
 
-- [ ] **Step 5: Write failing sampling tests**
+- [x] **Step 5: Write failing sampling tests**
 
 Create tiny deterministic pixel buffers to prove that `sampleGrid()`:
 
@@ -158,15 +158,15 @@ Create tiny deterministic pixel buffers to prove that `sampleGrid()`:
 - returns a normalized local edge score,
 - rejects invalid dimensions and column counts.
 
-- [ ] **Step 6: Verify RED**
+- [x] **Step 6: Verify RED**
 
 Expected: FAIL because `sampleGrid()` is missing.
 
-- [ ] **Step 7: Implement grid sampling**
+- [x] **Step 7: Implement grid sampling**
 
 Use bounded integer cell rectangles. Calculate average luminance per cell and a lightweight gradient from neighboring cell luminance. Keep the result deterministic and free from Canvas dependencies.
 
-- [ ] **Step 8: Verify GREEN, refactor, and commit**
+- [x] **Step 8: Verify GREEN, refactor, and commit**
 
 Run both engine test files, then the full suite. Commit:
 
