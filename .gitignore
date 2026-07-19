@@ -8,3 +8,4 @@ npm-debug.log*
 *.tsbuildinfo
 .worktrees/
 .claude/settings.local.json
+.claude/launch.json

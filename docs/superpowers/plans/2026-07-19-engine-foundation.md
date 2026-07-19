@@ -273,6 +273,7 @@ git commit -m "feat: render typographic fields on canvas"
 
 **Files:**
 - Create: `components/studio/field-canvas.tsx`
+- Create: `components/studio/field-canvas.test.tsx`
 - Create: `components/studio/generator-studio.test.tsx`
 - Create: `components/studio/generator-studio.tsx`
 - Create: `app/create/page.test.tsx`
@@ -283,35 +284,35 @@ git commit -m "feat: render typographic fields on canvas"
 - Consumes: image decoding, grid sampling, field mapping, and canvas rendering from Tasks 2-4.
 - Produces: accessible `/create` workflow with upload, phrase, density, contrast, invert, preview, and inline error states.
 
-- [ ] **Step 1: Write failing studio empty-state test**
+- [x] **Step 1: Write failing studio empty-state test**
 
 Assert a labeled file input, a labeled phrase input, a labeled density control, privacy copy, and a canvas description.
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Expected: FAIL because the studio component is missing.
 
-- [ ] **Step 3: Implement empty state and control structure**
+- [x] **Step 3: Implement empty state and control structure**
 
 Use a two-column print-table composition on desktop and a one-column stack below 768px. Keep the canvas first on mobile. Use native form controls with visible focus rings.
 
-- [ ] **Step 4: Write failing validation-state test**
+- [x] **Step 4: Write failing validation-state test**
 
 Upload a text file and assert an inline `Use a JPG, PNG, or WebP image.` message linked to the input with `aria-describedby`.
 
-- [ ] **Step 5: Verify RED and implement validation**
+- [x] **Step 5: Verify RED and implement validation**
 
 Connect `validateImageFile()` and keep errors local. Do not log file content or metadata.
 
-- [ ] **Step 6: Connect successful preview rendering**
+- [x] **Step 6: Connect successful preview rendering**
 
 Decode the file, draw an analysis-sized source canvas, create a plain pixel buffer, sample the grid, build the field, and render the output canvas. Cancel stale async results with a monotonically increasing request id.
 
-- [ ] **Step 7: Add route test and route shell**
+- [x] **Step 7: Add route test and route shell**
 
 Assert that `/create` presents `Rewrite your image.` as the page heading and includes the studio.
 
-- [ ] **Step 8: Verify the complete foundation**
+- [x] **Step 8: Verify the complete foundation**
 
 Run:
 
@@ -324,7 +325,7 @@ npm run build
 
 Expected: all commands exit with code 0 and no warnings from application code.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```powershell
 git add .
