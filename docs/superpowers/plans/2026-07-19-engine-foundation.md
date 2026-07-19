@@ -187,31 +187,31 @@ git commit -m "feat: add perceptual image sampling"
 - Consumes: `GridSample[]`, grid dimensions, source text, and `FieldSettings`.
 - Produces: `GlyphField` with immutable `GlyphCell` entries containing `glyph`, `ink`, `scale`, `edge`, `depthBand`, `column`, and `row`.
 
-- [ ] **Step 1: Write failing text-normalization tests**
+- [x] **Step 1: Write failing text-normalization tests**
 
 Prove that empty or whitespace-only input falls back to `TYPEFIELD`, repeated whitespace collapses to one space, and Unicode grapheme content remains intact.
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Expected: FAIL because the glyph-field module does not exist.
 
-- [ ] **Step 3: Implement text normalization**
+- [x] **Step 3: Implement text normalization**
 
 Use `Intl.Segmenter` when available and `Array.from` as a deterministic fallback. Do not remove meaningful spaces from the stream.
 
-- [ ] **Step 4: Write failing field-mapping tests**
+- [x] **Step 4: Write failing field-mapping tests**
 
 Assert that dark samples create higher ink than light samples, edge emphasis increases local ink without exceeding `1`, invert reverses tonal mapping, glyphs follow source-text order, and depth bands are stable.
 
-- [ ] **Step 5: Verify RED**
+- [x] **Step 5: Verify RED**
 
 Expected: FAIL because `buildGlyphField()` is missing.
 
-- [ ] **Step 6: Implement minimal field mapping**
+- [x] **Step 6: Implement minimal field mapping**
 
 Map darkness to ink with threshold softness, add the edge contribution, derive three tonal depth bands, and cycle through the normalized grapheme stream.
 
-- [ ] **Step 7: Verify GREEN, refactor, and commit**
+- [x] **Step 7: Verify GREEN, refactor, and commit**
 
 Run the focused file and full suite. Commit:
 
