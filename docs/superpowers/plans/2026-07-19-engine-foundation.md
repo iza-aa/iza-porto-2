@@ -234,31 +234,31 @@ git commit -m "feat: map image samples to typographic fields"
 - Produces: `renderGlyphField(context, field, options)`, `validateImageFile(file)`, and `decodeImageFile(file)`.
 - Consumes: `GlyphField`, a narrow `CanvasTextContext` interface, and browser `File` input.
 
-- [ ] **Step 1: Write failing renderer command tests**
+- [x] **Step 1: Write failing renderer command tests**
 
 Use a small recording context implementing only `save`, `restore`, `fillRect`, `fillText`, `setTransform`, and required style properties. Assert paper clearing, one draw command per visible glyph, stable baselines, and foreground alpha derived from cell ink.
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Expected: FAIL because the renderer module is missing.
 
-- [ ] **Step 3: Implement the Canvas 2D adapter**
+- [x] **Step 3: Implement the Canvas 2D adapter**
 
 Keep layout arithmetic in the engine. Avoid React, DOM queries, animation state, and global canvas access.
 
-- [ ] **Step 4: Write failing file-validation tests**
+- [x] **Step 4: Write failing file-validation tests**
 
 Cover JPG, PNG, WebP, unsupported MIME type, empty file, and files larger than 20MB.
 
-- [ ] **Step 5: Verify RED**
+- [x] **Step 5: Verify RED**
 
 Expected: FAIL because the browser image adapter is missing.
 
-- [ ] **Step 6: Implement validation and decoding**
+- [x] **Step 6: Implement validation and decoding**
 
 Return structured validation results. Decode with `createImageBitmap` and produce an actionable unsupported-browser error if unavailable.
 
-- [ ] **Step 7: Verify GREEN and commit**
+- [x] **Step 7: Verify GREEN and commit**
 
 Run all engine tests. Commit:
 
