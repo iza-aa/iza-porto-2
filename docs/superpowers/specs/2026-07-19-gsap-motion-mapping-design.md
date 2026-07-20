@@ -18,6 +18,16 @@ reveals away from GSAP. This document closes every gap: every page, every
 section, every component, every text node gets one row with an explicit
 GSAP treatment. Nothing is left unassigned.
 
+A first draft of this document invented plausible-sounding GSAP patterns
+without checking them against anything real, and reused the same
+fade-and-rise entrance almost everywhere. Both problems were corrected by
+browsing [gsap.com/showcase](https://gsap.com/showcase) (surveying which
+plugins award-winning production sites actually combine — `ScrollTrigger`,
+`SplitText`, `Draggable`, `Inertia`, `Flip`, and `DrawSVG` recur across
+nearly every listed site) and the individual plugin docs on gsap.com. The
+signature table in section 3.0 and the per-plugin choices throughout this
+document reflect that research, not invention.
+
 ## 2. Global rules
 
 These rules apply to every table in this document and take precedence over
@@ -26,38 +36,54 @@ any per-element row that conflicts with them.
 1. **GSAP only.** No `motion/react` import anywhere in the codebase. Hover,
    press, drag, and spring feedback that the blueprint originally assigned
    to Motion now use GSAP tweens (`gsap.to` on pointer events, `Draggable`
-   for drag, `ease: "elastic.out(1, 0.5)"` for spring-like settling).
-2. **One timeline per section (Approach A).** Each section owns exactly one
+   for drag, `ease: "elastic.out(1, 0.5)"` for spring-like settling). GSAP
+   is 100% free for every plugin used in this document, confirmed at
+   [gsap.com/pricing](https://gsap.com/pricing) ("GSAP is now 100% free for
+   all users, thanks to Webflow's support") — there is no Club-license
+   gate on `SplitText`, `ScrambleText`, `Flip`, `DrawSVG`, `Draggable`, or
+   `InertiaPlugin`.
+2. **One signature technique per section, no repeats.** Each context (nav,
+   Section 1 through 9, footer, studio, case study) is assigned one
+   distinct GSAP plugin or technique as its signature move in the table at
+   the top of section 3, chosen so no two contexts read as the same
+   animation. Shared **duration and easing tokens** (for example `0.15s`
+   for hover feedback, `power2.out` for standard entrances) are
+   intentionally reused across sections for cohesion, the same way a
+   design system reuses a spacing scale — token reuse is not technique
+   duplication. What must never repeat is the *combination*: which plugin
+   drives the motion and what it does narratively.
+3. **One timeline per section (Approach A).** Each section owns exactly one
    `gsap.timeline({ scrollTrigger: {...} })`. Every element inside that
    section is a child tween added to that timeline with a position
    parameter (label or relative offset), not an independent ScrollTrigger.
    This keeps relative timing between elements intentional and keeps the
    active ScrollTrigger count low.
-3. **Pinned sections are the exception inside themselves, not across
+4. **Pinned sections are the exception inside themselves, not across
    sections.** A pinned section (Section 1, Section 3, Section 6) still
    gets exactly one ScrollTrigger for the pin. Inner elements animate as
    children of the one timeline scrubbed by that trigger, per
    `PROJECT_BLUEPRINT.md` section 10 ("Animate children inside pinned
    wrappers, never the pinned element itself").
-4. **Registration and cleanup.** `gsap.registerPlugin(ScrollTrigger,
-   Draggable)` once at the app boundary. Every component that creates
-   GSAP animations wraps them in `gsap.context()` scoped to a ref and
-   calls `.revert()` in the cleanup function of its effect.
-5. **Page-order creation.** Triggers are created in the DOM order they
+5. **Registration and cleanup.** `gsap.registerPlugin(ScrollTrigger,
+   Draggable, InertiaPlugin, Flip, SplitText, ScrambleTextPlugin, DrawSVGPlugin)`
+   once at the app boundary. Every component that creates GSAP animations
+   wraps them in `gsap.context()` scoped to a ref and calls `.revert()` in
+   the cleanup function of its effect.
+6. **Page-order creation.** Triggers are created in the DOM order they
    appear on the page (nav, then Section 1 through 9, then footer), never
    created out of order or lazily after later sections mount.
-6. **Selector convention.** Every mapped element carries a
+7. **Selector convention.** Every mapped element carries a
    `data-gsap="<page>-<section>-<element>"` attribute. This is the
    contract between this document and the implementation: grep for
    `data-gsap` in the codebase and diff it against the tables below to
    verify coverage. Naming: page is `home`, `studio`, or `work`; section is
    `nav`, `s1`...`s9`, `footer`, or the studio/work region name.
-7. **Reduced motion.** Every section row states an explicit static
+8. **Reduced motion.** Every section row states an explicit static
    end-state, not just "disabled." `matchMedia("(prefers-reduced-motion:
    reduce)")` gates all ScrollTrigger creation and pointer-spring tweens;
    the reduced-motion branch sets elements directly to their end-state
    values with `gsap.set()`, no tween.
-8. **No custom scroll listeners.** All scroll-linked motion goes through
+9. **No custom scroll listeners.** All scroll-linked motion goes through
    ScrollTrigger. Never attach a raw `window.addEventListener("scroll", ...)`.
 
 ## 3. Homepage (`/`)
@@ -67,6 +93,27 @@ Homepage currently ships only a static foundation hero
 the full nine-section homepage from `PROJECT_BLUEPRINT.md` section 7,
 including the parts not yet built, so implementation can build directly
 against this mapping.
+
+### 3.0 Signature technique per context
+
+One row per context. This is the enforcement table for global rule 2: no
+signature repeats down this column.
+
+| Context | Signature plugin/technique | Why this one, not a shared default |
+|---|---|---|
+| Nav | Core `gsap.timeline`, no plugin | Deliberately the plainest motion on the page — a persistent chrome element should not compete with section storytelling |
+| Section 1 (hero) | `ScrollTrigger` pin + scrub, `quickTo` pointer parallax | The only camera-zoom, scrub-tied composition on the page |
+| Section 2 | `Draggable` + `InertiaPlugin` | Momentum-driven drag, the only section with hand-held physical feel |
+| Section 3 | `ScrollTrigger` pin + label crossfade | Pinned narrative stage, distinct from Section 1 because it swaps discrete states instead of continuously scrubbing a camera |
+| Section 4 | `ScrambleTextPlugin` + `Flip` | Text visibly decodes when the source changes; the selector's active indicator uses Flip's First-Last-Invert-Play to morph position, not a manual x/width tween |
+| Section 5 | `elastic.out` knob settle + `quickSetter` | Direct-manipulation spring feedback tied 1:1 to pointer input, no scroll trigger involved at all |
+| Section 6 | `ScrollTrigger` pin + horizontal pan + `ScrollTrigger.batch` | The one horizontally-driven section, per blueprint rule |
+| Section 7 | `Flip` state machine | Empty, loading, success, and error are DOM layout changes, not opacity swaps — Flip records/animates the structural change |
+| Section 8 | `DrawSVGPlugin` | The only section where a line visibly draws itself, matching the "pipeline" visual's technical honesty |
+| Section 9 | `SplitTextPlugin` word stagger | The only per-word text reveal on the page, reserved for the closing statement |
+| Footer | Core `gsap.to`, opacity only | Pure fade, no transform at all — the quietest motion in the document, closing the page the way it opened calmly |
+| `/create` studio | `Draggable` with `bounds`/`liveSnap` (no inertia), `quickSetter` | Functional drag (crop/focal point), snapped and bounded rather than momentum-based, because precision matters more than feel in a workspace |
+| `/work/[slug]` | Core `gsap.to`, scale-from-center only | Deliberately the calmest page in the map, no plugin, contrast to the plugin-driven homepage |
 
 ### 3.1 Navigation (`home-nav`)
 
@@ -114,7 +161,7 @@ none reverse"`.
 | `home-s2-headline` | Section headline | `ScrollTrigger start: "top 80%"` | `from({ autoAlpha: 0, y: 20 })`, `duration: 0.5` | Visible immediately |
 | `home-s2-body` | "Pixels describe light. Type gives it a voice." paragraph | Position `+=0.08` after headline | `from({ autoAlpha: 0, y: 16 })` | Visible immediately |
 | `home-s2-frame` | Shared source/output image frame | Position `+=0.1` after body | `from({ autoAlpha: 0, scale: 0.98 })`, `duration: 0.6` | Visible immediately, no scale |
-| `home-s2-wipe-handle` | Vertical wipe / hold-to-reveal handle | Independent of entrance timeline, `pointerdown`/drag | `Draggable.create(handle, { type: "y", ... })` updates wipe clip-path via `onDrag` | Handle usable via keyboard (arrow keys move a fixed step with `gsap.to`, no drag requirement) |
+| `home-s2-wipe-handle` | Vertical wipe / hold-to-reveal handle | Independent of entrance timeline, `pointerdown`/drag | `Draggable.create(handle, { type: "y", inertia: true, bounds: frame, edgeResistance: 0.65 })` (registers `InertiaPlugin`) — releasing the handle mid-drag keeps coasting toward its resting edge, giving it physical weight; `onDrag` updates the wipe clip-path | Handle usable via keyboard (arrow keys move a fixed step with `gsap.to`, no drag requirement, no inertia) |
 | `home-s2-wipe-handle-hover` | Wipe handle, hover state | `pointerenter`/`pointerleave` | `gsap.to(handle, { scale: 1.08, duration: 0.15 })` | Same hover tween runs |
 
 ### 3.4 Section 3 — How the Image Becomes Type
@@ -144,8 +191,8 @@ text-source selector with three options.
 | `home-s4-headline` | Section headline | `ScrollTrigger start: "top 80%"` | `from({ autoAlpha: 0, y: 20 })` | Visible immediately |
 | `home-s4-canvas` | Specimen canvas | Position `+=0.08` after headline | `from({ autoAlpha: 0, scale: 0.98 })` | Visible immediately |
 | `home-s4-selector` | Text-source selector (3 options) | Position `+=0.06` after canvas, children stagger `0.05` | `from({ autoAlpha: 0, y: 10 })`, `stagger: 0.05` across the 3 option buttons | Visible immediately |
-| `home-s4-selector-option-active` | Selector option, active-state indicator (underline/pill) | `click` on an option | `gsap.to(indicator, { x: targetX, width: targetWidth, duration: 0.3, ease: "power2.out" })` morphs to the clicked option's position | Indicator snaps to position with `gsap.set()`, no tween |
-| `home-s4-canvas-swap` | Canvas content, on text-source switch | `click` on a selector option | `gsap.to(canvas, { autoAlpha: 0, duration: 0.15, onComplete: renderNewSource })` then `gsap.to(canvas, { autoAlpha: 1, duration: 0.15 })` | Instant swap via `gsap.set({ autoAlpha: 1 })`, no crossfade |
+| `home-s4-selector-option-active` | Selector option, active-state indicator (underline/pill) | `click` on an option | `Flip.getState(indicator)` before the DOM position changes, then `Flip.from(state, { duration: 0.3, ease: "power2.out" })` after — the indicator's real box, not a manually tracked x/width pair, drives the morph | Indicator snaps to position with `Flip.from(state, { duration: 0 })`, no animation |
+| `home-s4-canvas-swap` | Rendered phrase text, on text-source switch | `click` on a selector option | `ScrambleTextPlugin`: `gsap.to(target, { duration: 0.6, scrambleText: { text: newPhrase, chars: glyphRampChars, revealDelay: 0.15, tweenLength: true } })` — the phrase visibly decodes into the new text source using the same glyph-ramp characters the renderer uses, tying the transition directly to the product's character-density concept | New phrase set instantly via `gsap.set()`, no scramble frames |
 
 ### 3.6 Section 5 — Control the Material
 
@@ -178,7 +225,13 @@ breakpoint.
 ### 3.8 Section 7 — The Generator (inline demo)
 
 Layout: contained live demo, not pinned. Four states: empty, loading,
-success, error.
+success, error. This section's signature is `Flip`: the four states are
+genuinely different DOM layouts (a dropzone, a skeleton, a preview with a
+CTA, an error block), so each state change is a real structural swap, not
+a crossfade layered on top of a fixed layout. `Flip.getState` captures the
+outgoing layout, the state swap happens in the DOM/React render, then
+`Flip.from` animates every displaced element into its new position in one
+call.
 
 | data-gsap | Element | Trigger / timing | Timeline behavior | Reduced-motion end-state |
 |---|---|---|---|---|
@@ -186,10 +239,9 @@ success, error.
 | `home-s7-dropzone` | Upload dropzone | Position `+=0.08` after headline | `from({ autoAlpha: 0, scale: 0.98 })` | Visible immediately |
 | `home-s7-dropzone-active` | Dropzone, drag-over state | `dragenter` / `dragleave` | `gsap.to(dropzone, { borderColor: "var(--signal)", scale: 1.01, duration: 0.15 })`, revert on leave/drop | Same tween runs (interaction feedback) |
 | `home-s7-phrase-input` | Short phrase input | Position `+=0.05` after dropzone | `from({ autoAlpha: 0, y: 10 })` | Visible immediately |
-| `home-s7-loading` | Preview-shaped skeleton | State change: empty -> loading | `gsap.to(skeleton, { backgroundPosition: "200% 0", duration: 1.2, repeat: -1, ease: "none" })` shimmer | Static skeleton block, no shimmer loop, plus the required progress message text |
-| `home-s7-success-preview` | Generated preview | State change: loading -> success | `from({ autoAlpha: 0, scale: 0.96 })`, `duration: 0.4, ease: "power2.out"` | Visible immediately |
-| `home-s7-success-cta` | "Open studio" action | Position `+=0.05` after preview reveal | `from({ autoAlpha: 0, y: 8 })` | Visible immediately |
-| `home-s7-error` | Inline error message + recovery action | State change: any -> error | `gsap.fromTo(errorBox, { x: -4 }, { x: 4, duration: 0.06, repeat: 3, yoyo: true, clearProps: "x" })` shake, then `autoAlpha` in | Error text appears immediately, no shake |
+| `home-s7-state-swap` | The demo container, on any state transition (empty/loading/success/error) | State change fires | `const state = Flip.getState(".demo-container *"); /* render new state */ Flip.from(state, { duration: 0.45, ease: "power1.inOut", absolute: true })` | State swaps instantly via `Flip.from(state, { duration: 0 })` |
+| `home-s7-loading-pulse` | Skeleton block, while in loading state | Continuous during `loading` | `gsap.to(skeleton, { autoAlpha: 0.5, duration: 0.7, yoyo: true, repeat: -1 })` pulse, layered on top of the Flip-driven entrance | Static skeleton block, no pulse, plus the required progress message text |
+| `home-s7-success-cta` | "Open studio" action, inside the success layout | Part of the Flip-animated success state, `position: "<"` | Flip handles position; opacity fades in with `duration: 0.2` alongside the Flip move | Visible immediately |
 
 ### 3.9 Section 8 — Local by Default
 
@@ -251,9 +303,9 @@ scrollytelling surface. Every row uses direct-state or in-view triggers.
 | `studio-control-invert-thumb` | Toggle thumb | `change` | `gsap.to(thumb, { x: checked ? 16 : 0, duration: 0.2, ease: "power2.out" })` | Same tween runs | Built, needs motion added |
 | `studio-privacy-note` | "Your image stays in your browser." | Position `+=0.04` after invert | `from({ autoAlpha: 0 })` | Visible immediately | Built, needs motion added |
 | `studio-control-glyph`, `-spacing`, `-line-height`, `-threshold`, `-edge`, `-fg-color`, `-bg-color` | Remaining v1 controls from blueprint section 8 | Same staggered group as existing controls | Same pattern as `studio-control-density` | Same pattern | Not built yet |
-| `studio-crop-tool` | Crop and focal-point selector | Route mount, own entrance group | `from({ autoAlpha: 0 })`; focal-point handle uses `Draggable.create` | Handle usable via keyboard arrows, `gsap.to()` fixed-step moves | Not built yet |
+| `studio-crop-tool` | Crop and focal-point selector | Route mount, own entrance group | `from({ autoAlpha: 0 })`; focal-point handle uses `Draggable.create(handle, { bounds: cropFrame, liveSnap: true, inertia: false })` — bounded and snapped, not momentum-based, because precise focal placement matters more than drag feel (deliberately the opposite config from Section 2's inertia drag) | Handle usable via keyboard arrows, `gsap.to()` fixed-step moves | Not built yet |
 | `studio-zoom-control` | Zoom control (bottom of stage) | Position `"<"` with crop tool group | `from({ autoAlpha: 0, y: 6 })` | Visible immediately | Not built yet |
-| `studio-before-after-toggle` | Before/after comparison control | Position `+=0.04` after zoom control | Toggle crossfades preview via `gsap.to(canvas, { autoAlpha, duration: 0.15 })` swap | Instant swap | Not built yet |
+| `studio-before-after-toggle` | Before/after comparison control | Position `+=0.04` after zoom control | `gsap.to(canvas, { filter: "invert(1)", duration: 0.06, yoyo: true, repeat: 1, onRepeat: swapComparisonSource })` — a quick invert-flash swap, echoing the studio's own Invert control rather than a plain crossfade | Instant swap, no flash | Not built yet |
 | `studio-export-action` | Export button (top-right) | Route mount | `from({ autoAlpha: 0, y: -6 })` | Visible immediately | Not built yet |
 | `studio-export-spinner` | Export in-progress spinner | Export starts | `gsap.to(spinner, { rotate: 360, duration: 0.8, repeat: -1, ease: "none" })` | Static "Exporting" text, no spin | Not built yet |
 | `studio-export-success` | Export success confirmation | Export completes | `gsap.fromTo(check, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "back.out(2)" })` | Confirmation text appears immediately | Not built yet |
@@ -264,13 +316,16 @@ scrollytelling surface. Every row uses direct-state or in-view triggers.
 
 Not yet built (optional route per `PROJECT_BLUEPRINT.md` section 6, add
 after at least three strong portfolio pieces exist). Single-page,
-top-to-bottom, no pin needed: less scroll depth than the homepage
-justifies simple sequential reveals instead of scrubbed timelines.
+top-to-bottom, no pin needed, no plugin: less scroll depth than the
+homepage justifies simple sequential reveals instead of scrubbed
+timelines, and per the section 3.0 signature table this page is
+deliberately the calmest one in the map — a reader's decompression page
+after the homepage's plugin-driven sections, not a second hero.
 
 | data-gsap | Element | Trigger / timing | Timeline behavior | Reduced-motion end-state |
 |---|---|---|---|---|
 | `work-back-link` | Back-to-work navigation link | Route mount | `from({ autoAlpha: 0, x: -6 })` | Visible immediately |
-| `work-hero-compare` | Source vs. output image, wipe-compare | Position `+=0.05` after back link | Same wipe-handle pattern as `home-s2-wipe-handle`/`home-s2-frame` | Visible immediately, static split |
+| `work-hero-compare` | Source vs. output image, side-by-side (static, no drag handle) | Position `+=0.05` after back link | `from({ autoAlpha: 0, scale: 1.04 })`, `duration: 0.6` — a plain scale-settle, intentionally simpler than the homepage's interactive wipe since this page documents a finished piece rather than inviting exploration | Visible immediately, no scale |
 | `work-title` | Project title | `ScrollTrigger start: "top 80%"` on the metadata block | `from({ autoAlpha: 0, y: 16 })` | Visible immediately |
 | `work-settings-list` | Saved render settings list | Position `+=0.06` after title, children `stagger: 0.03` | `from({ autoAlpha: 0, y: 8 })` per row | Visible immediately |
 | `work-process-step-1..4` | Process steps (reuses the four verbs from Section 3) | `ScrollTrigger start: "top 80%"` on the process block, children `stagger: 0.08` | `from({ autoAlpha: 0, x: -10 })` per step | Visible immediately |
@@ -301,12 +356,16 @@ Run this per section before marking any implementation task complete:
 
 ## 7. Open items
 
-- `SplitText` (used in `home-s9-headline`) is a paid GSAP Club plugin. If
-  the project does not have a Club GreenSock license, substitute a manual
-  word-span split (wrap each word in a `<span>` at render time) driven by
-  the same stagger tween. Decide before Section 9 implementation begins.
-- `Draggable` (used in `home-s2-wipe-handle` and `studio-crop-tool`) is a
-  free core GSAP plugin, no license concern.
+- Every plugin referenced in this document (`ScrollTrigger`, `Draggable`,
+  `InertiaPlugin`, `Flip`, `SplitTextPlugin`, `ScrambleTextPlugin`,
+  `DrawSVGPlugin`) is free under GSAP's current license, confirmed by
+  browsing [gsap.com/pricing](https://gsap.com/pricing) directly during
+  this document's research pass. No Club GreenSock subscription is
+  required to implement anything mapped here.
+- `ScrambleTextPlugin`'s `chars` option should be fed the same glyph-ramp
+  character set the rendering engine uses (see `engine/glyph-field.ts`
+  once built), not a generic uppercase-letter default, so the scramble
+  reads as the product's own material rather than a stock effect.
 - Section 6's `ScrollTrigger.batch` reveal threshold (what counts as
   "entered the viewport window" inside a horizontally-panned track) needs
   a concrete pixel or percentage value once the track's real card count
