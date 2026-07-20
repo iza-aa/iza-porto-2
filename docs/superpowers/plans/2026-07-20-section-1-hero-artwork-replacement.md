@@ -364,7 +364,7 @@ If one gate fails, regenerate with one targeted correction naming the failed gat
 Run:
 
 ```powershell
-npx tsc engine/types.ts engine/luminance.ts engine/sample-grid.ts engine/glyph-field.ts --outDir tmp/hero-engine --module commonjs --moduleResolution node --target ES2022 --skipLibCheck --esModuleInterop
+npx tsc --ignoreConfig engine/types.ts engine/luminance.ts engine/sample-grid.ts engine/glyph-field.ts --outDir tmp/hero-engine --module node16 --moduleResolution node16 --target ES2022 --skipLibCheck --esModuleInterop
 ```
 
 Expected: exit `0`, producing `tmp/hero-engine/sample-grid.js` and `tmp/hero-engine/glyph-field.js` without changing `engine/**`.
@@ -597,4 +597,3 @@ Remove-Item -LiteralPath $candidate -Force
 ```
 
 Expected: the temporary candidate alone is removed. The tracked source WebP and all four artwork outputs remain.
-

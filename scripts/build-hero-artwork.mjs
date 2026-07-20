@@ -6,10 +6,10 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 export const ARTWORK_SIZE = Object.freeze({ width: 2400, height: 1600 });
+export const ARTWORK_PHRASE = "TYPEFIELD LIGHT BECOMES LANGUAGE ·";
 
 const PAPER = "#f2f1ed";
 const INK = "#161616";
-const PHRASE = "TYPEFIELD LIGHT BECOMES LANGUAGE";
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const WORKSPACE_ROOT = resolve(dirname(SCRIPT_PATH), "..");
 
@@ -31,6 +31,35 @@ export function layerIdForDepthBand(band) {
   }
 
   return id;
+}
+
+export function toRgbaPixelBuffer(data, info) {
+  const pixelCount = info.width * info.height;
+
+  if (info.channels < 1 || info.channels > 4) {
+    throw new Error(`Unsupported Sharp channel count: ${info.channels}`);
+  }
+  if (data.length !== pixelCount * info.channels) {
+    throw new Error("Sharp pixel buffer length does not match its metadata.");
+  }
+
+  const rgba = new Uint8ClampedArray(pixelCount * 4);
+
+  for (let pixel = 0; pixel < pixelCount; pixel += 1) {
+    const source = pixel * info.channels;
+    const target = pixel * 4;
+    const first = data[source] ?? 0;
+    const grayscale = info.channels < 3;
+    rgba[target] = first;
+    rgba[target + 1] = grayscale ? first : (data[source + 1] ?? 0);
+    rgba[target + 2] = grayscale ? first : (data[source + 2] ?? 0);
+    rgba[target + 3] =
+      info.channels === 2 || info.channels === 4
+        ? (data[source + info.channels - 1] ?? 255)
+        : 255;
+  }
+
+  return { data: rgba, width: info.width, height: info.height };
 }
 
 function number(value) {
@@ -102,22 +131,14 @@ export async function writeArtworkSuite({
     .raw()
     .toBuffer({ resolveWithObject: true });
   const grid = sampleGrid(
-    {
-      data: new Uint8ClampedArray(
-        data.buffer,
-        data.byteOffset,
-        data.byteLength,
-      ),
-      width: info.width,
-      height: info.height,
-    },
+    toRgbaPixelBuffer(data, info),
     {
       columns: 240,
       glyphAspectRatio: 0.55,
       tone: { brightness: 0, contrast: 1.12, gamma: 1.02 },
     },
   );
-  const field = buildGlyphField(grid, PHRASE, {
+  const field = buildGlyphField(grid, ARTWORK_PHRASE, {
     edgeEmphasis: 0.38,
     threshold: 0.47,
     softness: 0.34,

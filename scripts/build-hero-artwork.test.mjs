@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   ARTWORK_SIZE,
+  ARTWORK_PHRASE,
   escapeXml,
   layerIdForDepthBand,
   renderFieldSvg,
+  toRgbaPixelBuffer,
 } from "./build-hero-artwork.mjs";
 
 const FIELD = {
@@ -22,12 +24,29 @@ describe("hero artwork builder", () => {
     expect(ARTWORK_SIZE).toEqual({ width: 2400, height: 1600 });
   });
 
+  it("separates phrase repetitions with an intentional glyph", () => {
+    expect(ARTWORK_PHRASE).toBe("TYPEFIELD LIGHT BECOMES LANGUAGE ·");
+  });
+
   it("escapes XML glyph content", () => {
     expect(escapeXml('<&>"')).toBe("&lt;&amp;&gt;&quot;");
   });
 
   it("maps engine depth bands to registered layer ids", () => {
     expect([0, 1, 2].map(layerIdForDepthBand)).toEqual(["bg", "mid", "fg"]);
+  });
+
+  it("expands a grayscale Sharp buffer to the RGBA engine contract", () => {
+    const pixelBuffer = toRgbaPixelBuffer(Buffer.from([32, 224]), {
+      width: 2,
+      height: 1,
+      channels: 1,
+    });
+
+    expect(Array.from(pixelBuffer.data)).toEqual([
+      32, 32, 32, 255, 224, 224, 224, 255,
+    ]);
+    expect(pixelBuffer).toMatchObject({ width: 2, height: 1 });
   });
 
   it("renders only the requested transparent depth band", () => {
