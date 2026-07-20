@@ -955,7 +955,7 @@ git commit -m "feat: compose the static distance hero"
 - Produces: the root homepage with navigation followed by Section 1.
 - Preserves: studio-specific global selectors and all root design tokens.
 
-- [ ] **Step 1: Replace the page test with the complete homepage contract**
+- [x] **Step 1: Replace the page test with the complete homepage contract**
 
 Update `app/page.test.tsx`:
 
@@ -987,7 +987,7 @@ describe("home page", () => {
 });
 ```
 
-- [ ] **Step 2: Verify RED against the old page**
+- [x] **Step 2: Verify RED against the old page**
 
 Run:
 
@@ -997,7 +997,7 @@ npm run test:run -- app/page.test.tsx
 
 Expected: FAIL because the old foundation page has no `See the process` link.
 
-- [ ] **Step 3: Integrate the new components**
+- [x] **Step 3: Integrate the new components**
 
 Replace `app/page.tsx` with:
 
@@ -1015,7 +1015,7 @@ export default function Page() {
 }
 ```
 
-- [ ] **Step 4: Remove only obsolete homepage globals**
+- [x] **Step 4: Remove only obsolete homepage globals**
 
 From `app/globals.css`, remove these selectors and their mobile declarations:
 
@@ -1034,7 +1034,7 @@ From `app/globals.css`, remove these selectors and their mobile declarations:
 Keep `.brand-link` because `/create` still uses it. Keep every `.studio-*`,
 `.preview-*`, `.field-*`, and `.control-*` selector unchanged.
 
-- [ ] **Step 5: Verify integration and regression safety**
+- [x] **Step 5: Verify integration and regression safety**
 
 Run:
 
@@ -1046,7 +1046,7 @@ npm run typecheck
 
 Expected: all selected tests pass, then lint and typecheck exit with code 0.
 
-- [ ] **Step 6: Commit the homepage integration**
+- [x] **Step 6: Commit the homepage integration**
 
 ```powershell
 git add app/page.tsx app/page.test.tsx app/globals.css
