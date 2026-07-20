@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { type CSSProperties, type FormEvent, useRef } from "react";
+import {
+  type CSSProperties,
+  type FormEvent,
+  type KeyboardEvent,
+  type PointerEvent,
+  useRef,
+} from "react";
 
 import { SECTION_TWO_ARTWORK } from "@/lib/section-two-artwork";
 
@@ -22,14 +28,70 @@ export function formatComparisonValue(sourcePercent: number) {
 
 export function ComparisonFrame() {
   const frameRef = useRef<HTMLDivElement>(null);
+  const dragPointerRef = useRef<number | null>(null);
   const initial = SECTION_TWO_ARTWORK.initialPosition;
 
-  function handleInput(event: FormEvent<HTMLInputElement>) {
-    const input = event.currentTarget;
-    const source = clampComparisonValue(Number(input.value));
+  function applyComparisonValue(input: HTMLInputElement, value: number) {
+    const source = clampComparisonValue(value);
 
+    input.value = String(source);
     frameRef.current?.style.setProperty("--comparison-position", `${source}%`);
     input.setAttribute("aria-valuetext", formatComparisonValue(source));
+  }
+
+  function handleInput(event: FormEvent<HTMLInputElement>) {
+    applyComparisonValue(event.currentTarget, Number(event.currentTarget.value));
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const current = Number(input.value);
+    const nextByKey: Partial<Record<string, number>> = {
+      ArrowDown: current - 1,
+      ArrowLeft: current - 1,
+      ArrowRight: current + 1,
+      ArrowUp: current + 1,
+      End: 100,
+      Home: 0,
+    };
+    const next = nextByKey[event.key];
+
+    if (next === undefined) return;
+
+    event.preventDefault();
+    applyComparisonValue(input, next);
+  }
+
+  function updateFromPointer(event: PointerEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const bounds = input.getBoundingClientRect();
+
+    if (bounds.width === 0) return;
+
+    applyComparisonValue(
+      input,
+      ((event.clientX - bounds.left) / bounds.width) * 100,
+    );
+  }
+
+  function handlePointerDown(event: PointerEvent<HTMLInputElement>) {
+    dragPointerRef.current = event.pointerId;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    updateFromPointer(event);
+  }
+
+  function handlePointerMove(event: PointerEvent<HTMLInputElement>) {
+    if (dragPointerRef.current !== event.pointerId) return;
+    updateFromPointer(event);
+  }
+
+  function handlePointerEnd(event: PointerEvent<HTMLInputElement>) {
+    if (dragPointerRef.current !== event.pointerId) return;
+
+    dragPointerRef.current = null;
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
   }
 
   return (
@@ -66,6 +128,11 @@ export function ComparisonFrame() {
         aria-label="Reveal the source photograph"
         aria-valuetext={formatComparisonValue(initial)}
         onInput={handleInput}
+        onKeyDown={handleKeyDown}
+        onPointerCancel={handlePointerEnd}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
       />
       <span className={styles.divider} aria-hidden="true">
         <span className={styles.dividerLine} />

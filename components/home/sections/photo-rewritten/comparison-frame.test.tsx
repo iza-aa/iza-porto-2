@@ -49,6 +49,47 @@ describe("ComparisonFrame", () => {
     );
   });
 
+  it("keeps keyboard adjustment reliable when the native control is visually hidden", () => {
+    const { container } = render(<ComparisonFrame />);
+    const frame = container.querySelector<HTMLElement>(
+      "[data-comparison-frame]",
+    );
+    const input = screen.getByRole("slider", {
+      name: "Reveal the source photograph",
+    });
+
+    fireEvent.keyDown(input, { key: "ArrowRight" });
+
+    expect(input).toHaveValue("51");
+    expect(frame).toHaveStyle({ "--comparison-position": "51%" });
+    expect(input).toHaveAttribute(
+      "aria-valuetext",
+      "51% source photograph, 49% typographic field",
+    );
+  });
+
+  it("maps pointer position across the whole editorial frame", () => {
+    const { container } = render(<ComparisonFrame />);
+    const frame = container.querySelector<HTMLElement>(
+      "[data-comparison-frame]",
+    );
+    const input = screen.getByRole("slider", {
+      name: "Reveal the source photograph",
+    });
+
+    input.getBoundingClientRect = () =>
+      ({ left: 100, width: 400 } as DOMRect);
+
+    fireEvent.pointerDown(input, { clientX: 400, pointerId: 1 });
+
+    expect(input).toHaveValue("75");
+    expect(frame).toHaveStyle({ "--comparison-position": "75%" });
+    expect(input).toHaveAttribute(
+      "aria-valuetext",
+      "75% source photograph, 25% typographic field",
+    );
+  });
+
   it("formats clamped source and field percentages", () => {
     expect(formatComparisonValue(-4)).toBe(
       "0% source photograph, 100% typographic field",
