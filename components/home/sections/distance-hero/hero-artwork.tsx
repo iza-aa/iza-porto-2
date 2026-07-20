@@ -38,6 +38,7 @@ export function HeroArtwork() {
           data-gsap={layer.hook}
         />
       ))}
+      <span className={styles.mobileScrim} data-hero-artwork-scrim />
     </div>
   );
 }

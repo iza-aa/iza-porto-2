@@ -35,6 +35,10 @@
   transform-origin: var(--hero-focal-desktop);
 }
 
+.mobileScrim {
+  display: none;
+}
+
 .copy {
   position: relative;
   z-index: 2;
@@ -126,6 +130,20 @@
 
   .layer {
     transform-origin: var(--hero-focal-mobile);
+  }
+
+  .mobileScrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    background: linear-gradient(
+      to bottom,
+      rgb(242 241 237 / 0%) 32%,
+      rgb(242 241 237 / 78%) 48%,
+      var(--paper) 60%
+    );
+    pointer-events: none;
   }
 
   .copy {

@@ -1065,7 +1065,7 @@ git commit -m "feat: integrate the static section one homepage"
 - Verifies: no animation package import exists under `components/home/**`.
 - Verifies: the component output is usable at all required viewports.
 
-- [ ] **Step 1: Write the source guard**
+- [x] **Step 1: Write the source guard**
 
 Create `components/home/static-motion-boundary.test.ts`:
 
@@ -1098,7 +1098,7 @@ describe("static homepage motion boundary", () => {
 });
 ```
 
-- [ ] **Step 2: Run the source guard**
+- [x] **Step 2: Run the source guard**
 
 Run:
 
@@ -1108,7 +1108,7 @@ npm run test:run -- components/home/static-motion-boundary.test.ts
 
 Expected: 1 test passes.
 
-- [ ] **Step 3: Run the complete automated verification gate**
+- [x] **Step 3: Run the complete automated verification gate**
 
 Run:
 
@@ -1123,7 +1123,7 @@ git diff --check
 Expected: every command exits with code 0. The build lists `/` and `/create`
 as statically generated routes.
 
-- [ ] **Step 4: Run browser QA at the four approved viewports**
+- [x] **Step 4: Run browser QA at the four approved viewports**
 
 Start the local application, then use the in-app browser to inspect:
 
@@ -1148,7 +1148,12 @@ At each viewport verify:
 Take one desktop and one mobile screenshot for comparison. Do not commit browser
 screenshots unless the user asks for design-review artifacts.
 
-- [ ] **Step 5: Mark this plan complete and commit the guard**
+QA result: all four viewport checks passed after adding the mobile paper fade.
+The selected browser exposes viewport control but not media emulation, so the
+reduced-motion fallback is covered by the source guard: depth layers are hidden
+and the composite remains available.
+
+- [x] **Step 5: Mark this plan complete and commit the guard**
 
 Change every completed checkbox in this plan to `[x]`, then run:
 

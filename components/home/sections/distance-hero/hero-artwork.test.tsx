@@ -7,9 +7,11 @@ describe("HeroArtwork", () => {
   it("renders a decorative composite and three registered depth layers", () => {
     const { container } = render(<HeroArtwork />);
     const artwork = container.querySelector("[data-hero-artwork]");
+    const mobileScrim = container.querySelector("[data-hero-artwork-scrim]");
     const images = container.querySelectorAll("img");
 
     expect(artwork).toHaveAttribute("aria-hidden", "true");
+    expect(mobileScrim).toBeInTheDocument();
     expect(images).toHaveLength(4);
     expect(
       Array.from(images).every((image) => image.getAttribute("alt") === ""),
