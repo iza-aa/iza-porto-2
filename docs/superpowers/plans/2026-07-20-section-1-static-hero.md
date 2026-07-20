@@ -501,7 +501,7 @@ Create `components/home/sections/distance-hero/distance-hero.module.css`:
 .artwork {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   overflow: hidden;
   background: var(--paper);
 }
@@ -663,6 +663,7 @@ Append to `distance-hero.module.css`:
 
 ```css
 .copy {
+  position: relative;
   z-index: 2;
   display: grid;
   gap: 22px;
@@ -672,9 +673,9 @@ Append to `distance-hero.module.css`:
 }
 
 .title {
-  max-width: 8ch;
+  max-width: 11ch;
   margin: 0;
-  font-size: clamp(4rem, 9vw, 8rem);
+  font-size: clamp(3.75rem, 8vw, 7rem);
   font-weight: 590;
   letter-spacing: -0.07em;
   line-height: 0.88;
@@ -734,7 +735,7 @@ Append to `distance-hero.module.css`:
   }
 
   .title {
-    max-width: 7ch;
+    max-width: 8ch;
     font-size: clamp(3.5rem, 17vw, 5.25rem);
   }
 
