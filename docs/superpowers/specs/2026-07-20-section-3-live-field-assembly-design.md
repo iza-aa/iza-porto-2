@@ -38,7 +38,7 @@ belongs to Codex's Section 3 build task, not this spec.
 
 ## 3. Compositions
 
-**Desktop/tablet (matchMedia `(min-width: 768px)`):** artwork canvas
+**Desktop/tablet (`gsap.matchMedia()` query `(min-width: 768px)`):** artwork canvas
 fixed on one side (per blueprint section 7, "the artwork stays fixed on
 one side while the transformation passes through four named states"),
 verb-label rail and progress rail on the other side, inside a pinned
@@ -278,8 +278,8 @@ components/home/sections/how-it-becomes-type/
   section-three-canvas.tsx     client component: owns the canvas ref,
                                 calls sampleGrid once on mount, exposes
                                 a render(progress) entry point
-  section-three-motion.ts      client module: gsap.context, ScrollTrigger
-                                pin/scrub/matchMedia/snap setup, calls
+  section-three-motion.ts      client module: gsap.matchMedia, ScrollTrigger
+                                pin/scrub/snap setup, calls
                                 section-three-canvas's render(progress)
                                 at each quantization step, cleanup
   section-three.module.css
@@ -310,7 +310,7 @@ home-s3-skip-link            bypass-block anchor
 
 ## 11. GSAP plugin ownership and cleanup rules
 
-- Plugins used: `ScrollTrigger` (pin, scrub, `matchMedia`, `snap`) and
+- Plugins used: `ScrollTrigger` (pin, scrub, `snap`) and
   `ScrollToPlugin`. Both are free per
   [gsap.com/pricing](https://gsap.com/pricing), both are already in the
   global `gsap.registerPlugin(...)` call specified in
@@ -318,16 +318,15 @@ home-s3-skip-link            bypass-block anchor
   global rule 5 — this design adds `ScrollToPlugin` to that list for a
   future amendment (see section 12), it does not re-declare registration
   here.
-- All ScrollTrigger/tween creation for this section lives inside
-  `gsap.context(fn, sectionRef)`, cleanup via `ctx.revert()` in the
-  owning effect's return, identical to the pattern already implemented
-  and tested in `components/studio/studio-motion.ts`.
-- `ScrollTrigger.matchMedia()` owns the desktop-pinned vs.
-  mobile-unpinned split, because the two states are structurally
-  different (a pin exists in one, not the other) — matchMedia's own
-  breakpoint-change cleanup is what the official ScrollTrigger
-  reference recommends for this exact case, rather than manually
-  killing and recreating triggers on `resize`.
+- `gsap.matchMedia(sectionRef)` owns all responsive ScrollTrigger and tween
+  creation for this section. The owning effect calls `mm.revert()` during
+  cleanup. A separate `gsap.context()` wrapper is intentionally omitted because
+  `gsap.matchMedia()` already supplies scoped context and cleanup.
+- `gsap.matchMedia()` owns the desktop-pinned vs. mobile-unpinned split,
+  because the two states are structurally different (a pin exists in one, not
+  the other). `ScrollTrigger.matchMedia()` must not be used because GSAP marks
+  that API deprecated in favor of `gsap.matchMedia()` for version 3.11 and
+  newer.
 - No property is ever written by two different owners: the canvas's
   pixel content is owned entirely by `section-three-canvas.tsx`'s
   `render(progress)` function, invoked only from
@@ -403,7 +402,7 @@ table below is for a future task to apply, once this design is approved:
 ## 15. Unresolved risks and recommended decisions
 
 1. **Which source image does the live sequence use?** Recommendation:
-   the same hero portrait asset used in Section 1, for narrative
+   the same civic-architecture source asset used in Section 1, for narrative
    continuity — a visitor who just watched that exact photograph
    resolve into type in the hero should recognize it being rebuilt from
    scratch here. Decision needed from whoever owns Section 1's asset
