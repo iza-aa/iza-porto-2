@@ -199,7 +199,7 @@ git commit -m "feat: add section one hero artwork"
 - Produces: `SiteNavigation(): React.JSX.Element`.
 - Consumes: `/`, `#work`, `#process`, and `/create` navigation destinations.
 
-- [ ] **Step 1: Write the failing navigation test**
+- [x] **Step 1: Write the failing navigation test**
 
 Create `components/home/navigation/site-navigation.test.tsx`:
 
@@ -248,7 +248,7 @@ describe("SiteNavigation", () => {
 });
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run:
 
@@ -258,7 +258,7 @@ npm run test:run -- components/home/navigation/site-navigation.test.tsx
 
 Expected: FAIL because `site-navigation.tsx` does not exist.
 
-- [ ] **Step 3: Implement the navigation**
+- [x] **Step 3: Implement the navigation**
 
 Create `components/home/navigation/site-navigation.tsx`:
 
@@ -297,7 +297,7 @@ export function SiteNavigation() {
 }
 ```
 
-- [ ] **Step 4: Implement the navigation CSS Module**
+- [x] **Step 4: Implement the navigation CSS Module**
 
 Create `components/home/navigation/site-navigation.module.css`:
 
@@ -357,7 +357,7 @@ Create `components/home/navigation/site-navigation.module.css`:
 }
 ```
 
-- [ ] **Step 5: Verify GREEN and commit**
+- [x] **Step 5: Verify GREEN and commit**
 
 Run:
 
