@@ -1,0 +1,46 @@
+.root {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--paper);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  isolation: isolate;
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.image {
+  object-fit: cover;
+  object-position: var(--hero-focal-desktop);
+}
+
+.composite {
+  z-index: 0;
+}
+
+.layer {
+  z-index: 1;
+  transform-origin: var(--hero-focal-desktop);
+}
+
+@media (max-width: 767px) {
+  .image {
+    object-position: var(--hero-focal-mobile);
+  }
+
+  .layer {
+    transform-origin: var(--hero-focal-mobile);
+  }
+}

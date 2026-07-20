@@ -385,7 +385,7 @@ git commit -m "feat: add semantic homepage navigation"
 - Consumes: `HERO_ARTWORK` from `lib/hero-artwork.ts`.
 - Produces: `HeroArtwork(): React.JSX.Element` with one composite base and three registered layers.
 
-- [ ] **Step 1: Write the failing artwork test**
+- [x] **Step 1: Write the failing artwork test**
 
 Create `components/home/sections/distance-hero/hero-artwork.test.tsx`:
 
@@ -418,7 +418,7 @@ describe("HeroArtwork", () => {
 });
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run:
 
@@ -428,7 +428,7 @@ npm run test:run -- components/home/sections/distance-hero/hero-artwork.test.tsx
 
 Expected: FAIL because `hero-artwork.tsx` does not exist.
 
-- [ ] **Step 3: Implement the artwork component**
+- [x] **Step 3: Implement the artwork component**
 
 Create `components/home/sections/distance-hero/hero-artwork.tsx`:
 
@@ -478,7 +478,7 @@ export function HeroArtwork() {
 }
 ```
 
-- [ ] **Step 4: Add the initial artwork styles**
+- [x] **Step 4: Add the initial artwork styles**
 
 Create `components/home/sections/distance-hero/distance-hero.module.css`:
 
@@ -532,7 +532,7 @@ Create `components/home/sections/distance-hero/distance-hero.module.css`:
 }
 ```
 
-- [ ] **Step 5: Verify GREEN and commit**
+- [x] **Step 5: Verify GREEN and commit**
 
 Run:
 
