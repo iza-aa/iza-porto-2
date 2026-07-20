@@ -39,7 +39,7 @@
 - Produces: four registered `2400x1600` WebP files from one original composition.
 - Consumes: the approved palette and the reference image as style direction only.
 
-- [ ] **Step 1: Write the failing manifest test**
+- [x] **Step 1: Write the failing manifest test**
 
 Create `lib/hero-artwork.test.ts`:
 
@@ -82,7 +82,7 @@ describe("HERO_ARTWORK", () => {
 });
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run:
 
@@ -92,7 +92,7 @@ npm run test:run -- lib/hero-artwork.test.ts
 
 Expected: FAIL because `lib/hero-artwork.ts` does not exist.
 
-- [ ] **Step 3: Implement the manifest**
+- [x] **Step 3: Implement the manifest**
 
 Create `lib/hero-artwork.ts`:
 
@@ -126,7 +126,7 @@ export const HERO_ARTWORK = {
 export type HeroArtworkLayer = (typeof HERO_ARTWORK.layers)[number];
 ```
 
-- [ ] **Step 4: Generate the original composite artwork**
+- [x] **Step 4: Generate the original composite artwork**
 
 Use the `imagegen` skill with this exact art direction:
 
@@ -146,7 +146,7 @@ text, and no decorative color.
 Save the approved composite as
 `public/artworks/hero/typefield-composite.webp` at exactly `2400x1600`.
 
-- [ ] **Step 5: Produce three aligned transparent depth layers**
+- [x] **Step 5: Produce three aligned transparent depth layers**
 
 Edit the approved composite three times, always using the composite as the sole
 source and preserving exact pixel registration:
@@ -166,7 +166,7 @@ Save the outputs as `typefield-bg.webp`, `typefield-mid.webp`, and
 `typefield-fg.webp`. Confirm each file is `2400x1600` and the transparent pixels
 remain transparent.
 
-- [ ] **Step 6: Verify GREEN and visually inspect registration**
+- [x] **Step 6: Verify GREEN and visually inspect registration**
 
 Run:
 
@@ -179,7 +179,7 @@ Expected: 2 tests pass.
 Open all four assets at identical scale. Confirm the three transparent layers
 reconstruct the composite without a visible positional jump.
 
-- [ ] **Step 7: Commit the asset contract**
+- [x] **Step 7: Commit the asset contract**
 
 ```powershell
 git add lib/hero-artwork.ts lib/hero-artwork.test.ts public/artworks/hero/typefield-bg.webp public/artworks/hero/typefield-mid.webp public/artworks/hero/typefield-fg.webp public/artworks/hero/typefield-composite.webp

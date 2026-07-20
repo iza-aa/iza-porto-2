@@ -1,0 +1,27 @@
+export const HERO_ARTWORK = {
+  composite: "/artworks/hero/typefield-composite.webp",
+  layers: [
+    {
+      id: "bg",
+      src: "/artworks/hero/typefield-bg.webp",
+      hook: "home-s1-layer-bg",
+    },
+    {
+      id: "mid",
+      src: "/artworks/hero/typefield-mid.webp",
+      hook: "home-s1-layer-mid",
+    },
+    {
+      id: "fg",
+      src: "/artworks/hero/typefield-fg.webp",
+      hook: "home-s1-layer-fg",
+    },
+  ],
+  sourceSize: { width: 2400, height: 1600 },
+  focalPosition: {
+    desktop: "58% 48%",
+    mobile: "62% 44%",
+  },
+} as const;
+
+export type HeroArtworkLayer = (typeof HERO_ARTWORK.layers)[number];
