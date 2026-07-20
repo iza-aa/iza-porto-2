@@ -433,16 +433,15 @@ Run this per section before marking any implementation task complete:
   "entered the viewport window" inside a horizontally-panned track) needs
   a concrete pixel or percentage value once the track's real card count
   and widths are known. Placeholder logic only until then.
-- Typography (`PROJECT_BLUEPRINT.md` section 5) now specifies Cabinet
-  Grotesk, Switzer, and Azeret Mono from Fontshare. None of the three are
-  on Google Fonts, so `next/font/google` cannot load them. Implementation
-  needs `next/font/local` pointing at self-hosted `.woff2` files. Font
-  files were not downloaded as part of this research pass — downloading
-  binary assets requires the user's explicit go-ahead, which was out of
-  scope here. Whoever implements this fetches the family's chosen weights
-  from fontshare.com under its account, drops them in `app/fonts/`, and
-  wires `next/font/local` in `app/layout.tsx` in place of the current
-  `Geist`/`Geist_Mono` calls.
+- Typography is implemented, not just specified: `app/fonts/{cabinet-
+  grotesk,switzer,azeret-mono}/*.woff2` (fetched from Fontshare's public
+  CDN, `api.fontshare.com/v2/css`) are wired through `next/font/local` in
+  `app/layout.tsx`, replacing the `Geist`/`Geist_Mono` calls. `.hero-title`
+  in `app/globals.css` uses `var(--font-cabinet-grotesk)` at weight 700;
+  body text uses `var(--font-switzer)`; every prior `var(--font-geist-
+  mono)` reference now reads `var(--font-azeret-mono)`. Only the Regular/
+  Medium/(Semibold or Bold) weights fetched for this pass are on disk —
+  add more weights from Fontshare the same way if a section needs one.
 - This document's second research pass (fonts, image techniques, the
   cursor/loader/transition additions in global rules 10 to 13) was
   grounded in three real sources checked during writing: gsap.com/showcase
