@@ -172,20 +172,21 @@ project's rendering rules:
 - use a consistent baseline grid and stable character aspect ratio;
 - keep the composite and every parallax layer pixel-aligned.
 
-The master output remains `2400x1600`. The existing public filenames may be
-replaced because the user explicitly requested replacement:
+The master output remains `2400x1600`. The replacement uses an immutable
+`typefield-architecture-*` asset family so Next.js and browser image caches
+cannot serve the retired portrait artwork:
 
 ```text
-public/artworks/hero/typefield-composite.webp
-public/artworks/hero/typefield-bg.webp
-public/artworks/hero/typefield-mid.webp
-public/artworks/hero/typefield-fg.webp
+public/artworks/hero/typefield-architecture-composite.webp
+public/artworks/hero/typefield-architecture-bg.webp
+public/artworks/hero/typefield-architecture-mid.webp
+public/artworks/hero/typefield-architecture-fg.webp
 ```
 
 The clean photographic master must also be retained as:
 
 ```text
-public/artworks/hero/typefield-source.webp
+public/artworks/hero/typefield-architecture-source.webp
 ```
 
 It is a production source and future generator reference, not a visible extra
@@ -239,11 +240,11 @@ or visible seams when layers move.
 Codex may modify during implementation:
 
 ```text
-public/artworks/hero/typefield-source.webp
-public/artworks/hero/typefield-composite.webp
-public/artworks/hero/typefield-bg.webp
-public/artworks/hero/typefield-mid.webp
-public/artworks/hero/typefield-fg.webp
+public/artworks/hero/typefield-architecture-source.webp
+public/artworks/hero/typefield-architecture-composite.webp
+public/artworks/hero/typefield-architecture-bg.webp
+public/artworks/hero/typefield-architecture-mid.webp
+public/artworks/hero/typefield-architecture-fg.webp
 scripts/build-hero-artwork.mjs
 scripts/build-hero-artwork.test.mjs
 lib/hero-artwork.ts

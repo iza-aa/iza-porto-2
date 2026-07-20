@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  ARTWORK_BASENAME,
   ARTWORK_SIZE,
   ARTWORK_PHRASE,
   escapeXml,
@@ -20,6 +21,10 @@ const FIELD = {
 };
 
 describe("hero artwork builder", () => {
+  it("uses an immutable artwork family name", () => {
+    expect(ARTWORK_BASENAME).toBe("typefield-architecture");
+  });
+
   it("keeps the registered master dimensions", () => {
     expect(ARTWORK_SIZE).toEqual({ width: 2400, height: 1600 });
   });

@@ -17,7 +17,7 @@
 - Do not add dependencies. The builder may consume the installed `sharp` package but must not make it a new direct dependency.
 - Generate a clean photographic source only. Text, ASCII marks, glyphs, logos, and watermarks must not be baked into the source.
 - Keep the source, composite, and every layer exactly `2400x1600`.
-- Keep `typefield-bg.webp`, `typefield-mid.webp`, and `typefield-fg.webp` transparent and pixel-aligned.
+- Keep `typefield-architecture-bg.webp`, `typefield-architecture-mid.webp`, and `typefield-architecture-fg.webp` transparent and pixel-aligned.
 - Keep the source and composite opaque.
 - Use the approved paper `#f2f1ed` and ink `#161616`; do not bake signal red into the image.
 - The photograph must pass the seven selection gates in the approved design spec before conversion.
@@ -30,11 +30,11 @@
 
 - `scripts/build-hero-artwork.mjs`: deterministic asset builder and CLI entry point.
 - `scripts/build-hero-artwork.test.mjs`: unit tests for escaping, depth-band routing, and SVG output.
-- `public/artworks/hero/typefield-source.webp`: accepted clean photographic master.
-- `public/artworks/hero/typefield-composite.webp`: opaque reduced-motion and fallback composition.
-- `public/artworks/hero/typefield-bg.webp`: transparent light/distant glyph band.
-- `public/artworks/hero/typefield-mid.webp`: transparent middle-density glyph band.
-- `public/artworks/hero/typefield-fg.webp`: transparent dark/nearest glyph band.
+- `public/artworks/hero/typefield-architecture-source.webp`: accepted clean photographic master.
+- `public/artworks/hero/typefield-architecture-composite.webp`: opaque reduced-motion and fallback composition.
+- `public/artworks/hero/typefield-architecture-bg.webp`: transparent light/distant glyph band.
+- `public/artworks/hero/typefield-architecture-mid.webp`: transparent middle-density glyph band.
+- `public/artworks/hero/typefield-architecture-fg.webp`: transparent dark/nearest glyph band.
 - `lib/hero-artwork.ts`: public artwork manifest and responsive focal positions.
 - `lib/hero-artwork.test.ts`: manifest contract.
 - `components/home/sections/distance-hero/distance-hero.module.css`: crop or scrim correction only if browser evidence requires it.
@@ -220,7 +220,7 @@ export async function writeArtworkSuite({ sourcePath, outputDir, engineDir, font
   await master
     .clone()
     .webp({ quality: 94, smartSubsample: true })
-    .toFile(resolve(outputDir, "typefield-source.webp"));
+    .toFile(resolve(outputDir, "typefield-architecture-source.webp"));
 
   const { data, info } = await master
     .clone()
@@ -250,13 +250,13 @@ export async function writeArtworkSuite({ sourcePath, outputDir, engineDir, font
   const compositeSvg = renderFieldSvg(field, { fontData, opaque: true });
   await sharp(Buffer.from(compositeSvg))
     .webp({ quality: 92, smartSubsample: true })
-    .toFile(resolve(outputDir, "typefield-composite.webp"));
+    .toFile(resolve(outputDir, "typefield-architecture-composite.webp"));
 
   for (const band of [0, 1, 2]) {
     const layerSvg = renderFieldSvg(field, { band, fontData, opaque: false });
     await sharp(Buffer.from(layerSvg))
       .webp({ quality: 92, alphaQuality: 100, smartSubsample: true })
-      .toFile(resolve(outputDir, `typefield-${layerIdForDepthBand(band)}.webp`));
+      .toFile(resolve(outputDir, `typefield-architecture-${layerIdForDepthBand(band)}.webp`));
   }
 }
 
@@ -316,11 +316,11 @@ git commit -m "feat: add reproducible hero artwork builder"
 **Files:**
 - Create temporarily: `tmp/hero-artwork-candidate.png`
 - Create temporarily: `tmp/hero-engine/**`
-- Create: `public/artworks/hero/typefield-source.webp`
-- Replace: `public/artworks/hero/typefield-composite.webp`
-- Replace: `public/artworks/hero/typefield-bg.webp`
-- Replace: `public/artworks/hero/typefield-mid.webp`
-- Replace: `public/artworks/hero/typefield-fg.webp`
+- Create: `public/artworks/hero/typefield-architecture-source.webp`
+- Create: `public/artworks/hero/typefield-architecture-composite.webp`
+- Create: `public/artworks/hero/typefield-architecture-bg.webp`
+- Create: `public/artworks/hero/typefield-architecture-mid.webp`
+- Create: `public/artworks/hero/typefield-architecture-fg.webp`
 
 **Interfaces:**
 - Consumes: the approved generation contract in `docs/superpowers/specs/2026-07-20-section-1-hero-artwork-replacement-design.md`.
@@ -427,11 +427,11 @@ Expected: only `D:\iza-porto-2\tmp\hero-engine` is removed. Keep the accepted ca
 **Files:**
 - Modify: `lib/hero-artwork.test.ts`
 - Modify: `lib/hero-artwork.ts`
-- Create: `public/artworks/hero/typefield-source.webp`
-- Replace: `public/artworks/hero/typefield-composite.webp`
-- Replace: `public/artworks/hero/typefield-bg.webp`
-- Replace: `public/artworks/hero/typefield-mid.webp`
-- Replace: `public/artworks/hero/typefield-fg.webp`
+- Create: `public/artworks/hero/typefield-architecture-source.webp`
+- Create: `public/artworks/hero/typefield-architecture-composite.webp`
+- Create: `public/artworks/hero/typefield-architecture-bg.webp`
+- Create: `public/artworks/hero/typefield-architecture-mid.webp`
+- Create: `public/artworks/hero/typefield-architecture-fg.webp`
 
 **Interfaces:**
 - Produces: `HERO_ARTWORK.source` for provenance and future comparison sections.
@@ -442,7 +442,7 @@ Expected: only `D:\iza-porto-2\tmp\hero-engine` is removed. Keep the accepted ca
 In `lib/hero-artwork.test.ts`, add the source assertion and replace the focal-position assertion:
 
 ```ts
-expect(HERO_ARTWORK.source).toBe("/artworks/hero/typefield-source.webp");
+expect(HERO_ARTWORK.source).toBe("/artworks/hero/typefield-architecture-source.webp");
 expect(HERO_ARTWORK.sourceSize).toEqual({ width: 2400, height: 1600 });
 expect(HERO_ARTWORK.focalPosition).toEqual({
   desktop: "68% 46%",
@@ -466,22 +466,22 @@ Update the beginning and focal section of `lib/hero-artwork.ts`:
 
 ```ts
 export const HERO_ARTWORK = {
-  source: "/artworks/hero/typefield-source.webp",
-  composite: "/artworks/hero/typefield-composite.webp",
+  source: "/artworks/hero/typefield-architecture-source.webp",
+  composite: "/artworks/hero/typefield-architecture-composite.webp",
   layers: [
     {
       id: "bg",
-      src: "/artworks/hero/typefield-bg.webp",
+      src: "/artworks/hero/typefield-architecture-bg.webp",
       hook: "home-s1-layer-bg",
     },
     {
       id: "mid",
-      src: "/artworks/hero/typefield-mid.webp",
+      src: "/artworks/hero/typefield-architecture-mid.webp",
       hook: "home-s1-layer-mid",
     },
     {
       id: "fg",
-      src: "/artworks/hero/typefield-fg.webp",
+      src: "/artworks/hero/typefield-architecture-fg.webp",
       hook: "home-s1-layer-fg",
     },
   ],
@@ -508,7 +508,7 @@ Expected: 2 files passed and all contained tests passed.
 Run:
 
 ```powershell
-git add -- lib/hero-artwork.ts lib/hero-artwork.test.ts public/artworks/hero/typefield-source.webp public/artworks/hero/typefield-composite.webp public/artworks/hero/typefield-bg.webp public/artworks/hero/typefield-mid.webp public/artworks/hero/typefield-fg.webp
+git add -- lib/hero-artwork.ts lib/hero-artwork.test.ts public/artworks/hero/typefield-architecture-source.webp public/artworks/hero/typefield-architecture-composite.webp public/artworks/hero/typefield-architecture-bg.webp public/artworks/hero/typefield-architecture-mid.webp public/artworks/hero/typefield-architecture-fg.webp
 git diff --cached --name-status
 git commit -m "feat: replace hero with editorial typefield artwork"
 ```

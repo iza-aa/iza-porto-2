@@ -5,25 +5,25 @@ import { HERO_ARTWORK } from "./hero-artwork";
 describe("HERO_ARTWORK", () => {
   it("defines the registered composite and three depth layers", () => {
     expect(HERO_ARTWORK.source).toBe(
-      "/artworks/hero/typefield-source.webp",
+      "/artworks/hero/typefield-architecture-source.webp",
     );
     expect(HERO_ARTWORK.composite).toBe(
-      "/artworks/hero/typefield-composite.webp",
+      "/artworks/hero/typefield-architecture-composite.webp",
     );
     expect(HERO_ARTWORK.layers).toEqual([
       {
         id: "bg",
-        src: "/artworks/hero/typefield-bg.webp",
+        src: "/artworks/hero/typefield-architecture-bg.webp",
         hook: "home-s1-layer-bg",
       },
       {
         id: "mid",
-        src: "/artworks/hero/typefield-mid.webp",
+        src: "/artworks/hero/typefield-architecture-mid.webp",
         hook: "home-s1-layer-mid",
       },
       {
         id: "fg",
-        src: "/artworks/hero/typefield-fg.webp",
+        src: "/artworks/hero/typefield-architecture-fg.webp",
         hook: "home-s1-layer-fg",
       },
     ]);

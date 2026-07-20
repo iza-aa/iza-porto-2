@@ -48,4 +48,22 @@ describe("static homepage motion boundary", () => {
       /\.composite\s*{[\s\S]*?display:\s*none;/,
     );
   });
+
+  it("protects copy contrast at the tablet breakpoint", () => {
+    const stylesheet = readFileSync(
+      join(
+        process.cwd(),
+        "components",
+        "home",
+        "sections",
+        "distance-hero",
+        "distance-hero.module.css",
+      ),
+      "utf8",
+    );
+
+    expect(stylesheet).toMatch(
+      /@media \(min-width: 768px\) and \(max-width: 1023px\)[\s\S]*?\.mobileScrim\s*{[\s\S]*?display:\s*block;[\s\S]*?linear-gradient\(/,
+    );
+  });
 });

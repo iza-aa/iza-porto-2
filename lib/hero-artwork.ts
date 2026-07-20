@@ -1,20 +1,20 @@
 export const HERO_ARTWORK = {
-  source: "/artworks/hero/typefield-source.webp",
-  composite: "/artworks/hero/typefield-composite.webp",
+  source: "/artworks/hero/typefield-architecture-source.webp",
+  composite: "/artworks/hero/typefield-architecture-composite.webp",
   layers: [
     {
       id: "bg",
-      src: "/artworks/hero/typefield-bg.webp",
+      src: "/artworks/hero/typefield-architecture-bg.webp",
       hook: "home-s1-layer-bg",
     },
     {
       id: "mid",
-      src: "/artworks/hero/typefield-mid.webp",
+      src: "/artworks/hero/typefield-architecture-mid.webp",
       hook: "home-s1-layer-mid",
     },
     {
       id: "fg",
-      src: "/artworks/hero/typefield-fg.webp",
+      src: "/artworks/hero/typefield-architecture-fg.webp",
       hook: "home-s1-layer-fg",
     },
   ],

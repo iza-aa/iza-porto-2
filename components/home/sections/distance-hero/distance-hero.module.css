@@ -125,6 +125,22 @@
   border: 0;
 }
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mobileScrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    background: linear-gradient(
+      to right,
+      var(--paper) 0%,
+      rgb(242 241 237 / 98%) 54%,
+      rgb(242 241 237 / 0%) 76%
+    );
+    pointer-events: none;
+  }
+}
+
 @media (max-width: 767px) {
   .image {
     object-position: var(--hero-focal-mobile);

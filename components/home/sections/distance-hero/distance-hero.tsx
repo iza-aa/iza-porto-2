@@ -16,8 +16,9 @@ export function DistanceHero() {
         <HeroCopy />
       </HeroMotionRoot>
       <p className={styles.visuallyHidden} id="hero-artwork-description">
-        A portrait rewritten as a field of words, with light areas opening into
-        paper and dark details resolving into dense type.
+        A solitary figure and civic architecture rewritten as a field of words,
+        with pale water opening into paper and concrete resolving into dense
+        type.
       </p>
     </section>
   );

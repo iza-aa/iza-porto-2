@@ -7,6 +7,7 @@ import sharp from "sharp";
 
 export const ARTWORK_SIZE = Object.freeze({ width: 2400, height: 1600 });
 export const ARTWORK_PHRASE = "TYPEFIELD LIGHT BECOMES LANGUAGE ·";
+export const ARTWORK_BASENAME = "typefield-architecture";
 
 const PAPER = "#f2f1ed";
 const INK = "#161616";
@@ -123,7 +124,7 @@ export async function writeArtworkSuite({
   await master
     .clone()
     .webp({ quality: 94, smartSubsample: true })
-    .toFile(resolve(outputDir, "typefield-source.webp"));
+    .toFile(resolve(outputDir, `${ARTWORK_BASENAME}-source.webp`));
 
   const { data, info } = await master
     .clone()
@@ -149,7 +150,7 @@ export async function writeArtworkSuite({
   const compositeSvg = renderFieldSvg(field, { fontData, opaque: true });
   await sharp(Buffer.from(compositeSvg))
     .webp({ quality: 92, smartSubsample: true })
-    .toFile(resolve(outputDir, "typefield-composite.webp"));
+    .toFile(resolve(outputDir, `${ARTWORK_BASENAME}-composite.webp`));
 
   for (const band of [0, 1, 2]) {
     const layerSvg = renderFieldSvg(field, {
@@ -160,7 +161,10 @@ export async function writeArtworkSuite({
     await sharp(Buffer.from(layerSvg))
       .webp({ quality: 92, alphaQuality: 100, smartSubsample: true })
       .toFile(
-        resolve(outputDir, `typefield-${layerIdForDepthBand(band)}.webp`),
+        resolve(
+          outputDir,
+          `${ARTWORK_BASENAME}-${layerIdForDepthBand(band)}.webp`,
+        ),
       );
   }
 }
