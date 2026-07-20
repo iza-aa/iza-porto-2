@@ -560,7 +560,7 @@ git commit -m "feat: render layered section one artwork"
 - Produces: `HeroCopy(): React.JSX.Element`.
 - Produces: `hero-title`, the accessible label target consumed by `DistanceHero`.
 
-- [ ] **Step 1: Write the failing copy test**
+- [x] **Step 1: Write the failing copy test**
 
 Create `components/home/sections/distance-hero/hero-copy.test.tsx`:
 
@@ -603,7 +603,7 @@ describe("HeroCopy", () => {
 });
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run:
 
@@ -613,7 +613,7 @@ npm run test:run -- components/home/sections/distance-hero/hero-copy.test.tsx
 
 Expected: FAIL because `hero-copy.tsx` does not exist.
 
-- [ ] **Step 3: Implement the copy component**
+- [x] **Step 3: Implement the copy component**
 
 Create `components/home/sections/distance-hero/hero-copy.tsx`:
 
@@ -657,7 +657,7 @@ export function HeroCopy() {
 }
 ```
 
-- [ ] **Step 4: Add the editorial copy styles**
+- [x] **Step 4: Add the editorial copy styles**
 
 Append to `distance-hero.module.css`:
 
@@ -751,7 +751,7 @@ Append to `distance-hero.module.css`:
 }
 ```
 
-- [ ] **Step 5: Verify GREEN and commit**
+- [x] **Step 5: Verify GREEN and commit**
 
 Run:
 

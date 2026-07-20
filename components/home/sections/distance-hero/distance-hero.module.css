@@ -35,6 +35,78 @@
   transform-origin: var(--hero-focal-desktop);
 }
 
+.copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 22px;
+  width: min(calc(100% - 40px), 1440px);
+  margin-inline: auto;
+  padding-block: 112px 48px;
+}
+
+.title {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(3.75rem, 8vw, 7rem);
+  font-weight: 590;
+  letter-spacing: -0.07em;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+.body {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.primaryAction {
+  border-radius: var(--radius-control);
+  background: var(--signal);
+  color: var(--paper-raised);
+  padding-inline: 22px;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.primaryAction:hover {
+  background: var(--signal-hover);
+}
+
+.primaryAction:active,
+.secondaryAction:active {
+  transform: translateY(1px);
+}
+
+.secondaryAction {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6px;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.secondaryAction:hover {
+  color: var(--ink);
+}
+
 @media (max-width: 767px) {
   .image {
     object-position: var(--hero-focal-mobile);
@@ -42,5 +114,26 @@
 
   .layer {
     transform-origin: var(--hero-focal-mobile);
+  }
+
+  .copy {
+    gap: 18px;
+    width: calc(100% - 32px);
+    padding-block: 96px 32px;
+  }
+
+  .title {
+    max-width: 8ch;
+    font-size: clamp(3.5rem, 17vw, 5.25rem);
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: fit-content;
   }
 }
