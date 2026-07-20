@@ -157,9 +157,10 @@ Theme lock for version one: light, paper-like theme. A dark theme can be explore
 
 ### Typography
 
-- Display and body: `Geist Sans` or another neutral grotesk with strong large-size behavior
-- Generator controls and rendered fallback: `IBM Plex Mono`
-- User-selected artwork fonts: a small licensed or open-source mono set in version one
+- Display headlines: `Cabinet Grotesk` (Fontshare, Indian Type Foundry, 8 styles) — confident, architectural grotesk with real character at large sizes, used with restraint (headlines only)
+- Body copy: `Switzer` (Fontshare original) — neutral companion grotesk, quiet enough not to compete with Cabinet Grotesk
+- Generator controls, labels, and rendered fallback: `Azeret Mono` (Fontshare, open source, 18 styles) — distinctive angled terminals read as a technical instrument, not a generic system mono
+- `Geist Sans` / `Geist Mono` are explicitly rejected: they are the default `create-next-app` font pair and read as templated to anyone who has seen a stock Next.js project. This project competes for Awwwards recognition; the default starter typography is disqualifying on sight.
 - No decorative serif in the initial system
 
 Type rules:

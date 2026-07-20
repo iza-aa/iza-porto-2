@@ -65,8 +65,9 @@ any per-element row that conflicts with them.
    `PROJECT_BLUEPRINT.md` section 10 ("Animate children inside pinned
    wrappers, never the pinned element itself").
 5. **Registration and cleanup.** `gsap.registerPlugin(ScrollTrigger,
-   Draggable, InertiaPlugin, Flip, SplitText, ScrambleTextPlugin, DrawSVGPlugin)`
-   once at the app boundary. Every component that creates GSAP animations
+   ScrollSmoother, Draggable, InertiaPlugin, Flip, SplitText,
+   ScrambleTextPlugin, DrawSVGPlugin, MotionPathPlugin, CustomEase)` once
+   at the app boundary. Every component that creates GSAP animations
    wraps them in `gsap.context()` scoped to a ref and calls `.revert()` in
    the cleanup function of its effect.
 6. **Page-order creation.** Triggers are created in the DOM order they
@@ -85,6 +86,52 @@ any per-element row that conflicts with them.
    values with `gsap.set()`, no tween.
 9. **No custom scroll listeners.** All scroll-linked motion goes through
    ScrollTrigger. Never attach a raw `window.addEventListener("scroll", ...)`.
+10. **Site-wide smooth scroll.** `ScrollSmoother` (GSAP's own plugin, free,
+    confirmed at gsap.com/pricing) wraps the entire app at the root layout,
+    not per-page. Every ScrollTrigger in this document runs inside that
+    smoother. This single decision is what separates a site that merely
+    has scroll animations from one that feels physically smooth end to
+    end — it shows up repeatedly in the GSAP showcase sites researched for
+    this document (Longbow, TRIONN, k3Studio, Noomo Showcase, Voyeur
+    Verite all pair `ScrollTrigger` with `ScrollSmoother`). Reduced-motion
+    disables the smoother's inertia (`smoothTouch: 0`, `normalizeScroll`
+    off) and falls back to native scroll.
+11. **Custom cursor, `data-gsap="cursor-root"`.** A small crosshair-plus-
+    circle cursor (echoing the "registration marks and print proofing"
+    material described in `PROJECT_BLUEPRINT.md` section 5) replaces the
+    system cursor on desktop pointer devices only (`matchMedia("(pointer:
+    fine)")`). Position follows the real cursor via
+    `gsap.quickTo(cursor, "x"/"y", { duration: 0.5, ease: "power3" })` for
+    a one-frame-behind trailing feel. The cursor scales up 1.6x and the
+    circle's stroke switches to `var(--signal)` when hovering any
+    `[data-gsap$="-cta"], [data-gsap$="-handle"], a, button` — a single
+    shared hover-state tween, not a per-element duplicate. This is a
+    persistent, route-level element, mounted once above `{children}` in
+    the root layout, never inside a page.
+12. **Loader / intro sequence, first load only.** On first paint, before
+    Section 1's pinned timeline can begin, a brief (under 1.2s) sequence
+    plays: the glyph-calibration idea from `PROJECT_BLUEPRINT.md` section
+    9 ("pre-render each allowed glyph... measure its alpha coverage")
+    becomes the loader's actual content — the calibrated glyph set cycles
+    through at the corner of the screen, lightest-to-darkest coverage
+    order, each glyph held for one step of a custom-registered
+    `CustomEase.create("typefield-decode", "M0,0 C0.1,0 0.2,1 1,1")` curve
+    (a distinct signature reserved for this one moment, not reused by any
+    section). This is real product mechanics used as the loader, not a
+    decorative spinner. Gated by `sessionStorage` so it plays once per
+    session, not on every internal navigation. Reduced motion and any
+    repeat visit skip straight to Section 1's static first frame.
+13. **Page transitions between routes.** `/`, `/create`, and `/work/[slug]`
+    are different Next.js routes, so a hard navigation would otherwise cut
+    the smoother, the cursor state, and any in-flight tween. A shared
+    transition layer (`data-gsap="route-transition"`, a full-viewport
+    `--paper` panel) intercepts `next/link` clicks: it animates in
+    (`clipPath` wipe from the clicked element's position, `duration: 0.5`),
+    the route swaps underneath it, then it animates out once the new
+    route's first section has mounted. `ScrollSmoother` and the cursor
+    persist across the transition because they live in the root layout,
+    not inside the page. Reduced motion replaces the wipe with a plain
+    `autoAlpha` cross-dissolve, `duration: 0.2`.
 
 ## 3. Homepage (`/`)
 
@@ -107,13 +154,19 @@ signature repeats down this column.
 | Section 3 | `ScrollTrigger` pin + label crossfade | Pinned narrative stage, distinct from Section 1 because it swaps discrete states instead of continuously scrubbing a camera |
 | Section 4 | `ScrambleTextPlugin` + `Flip` | Text visibly decodes when the source changes; the selector's active indicator uses Flip's First-Last-Invert-Play to morph position, not a manual x/width tween |
 | Section 5 | `elastic.out` knob settle + `quickSetter` | Direct-manipulation spring feedback tied 1:1 to pointer input, no scroll trigger involved at all |
-| Section 6 | `ScrollTrigger` pin + horizontal pan + `ScrollTrigger.batch` | The one horizontally-driven section, per blueprint rule |
+| Section 6 | `MotionPathPlugin` thumbnail flow + `ScrollTrigger` pin | Cards unfold along a curved path instead of translating on a straight `x` axis, per the Codrops technique researched for this document ("Creating a Thumbnail Flow Animation with GSAP MotionPath") — the one section where the gallery itself has a drawn trajectory |
 | Section 7 | `Flip` state machine | Empty, loading, success, and error are DOM layout changes, not opacity swaps — Flip records/animates the structural change |
 | Section 8 | `DrawSVGPlugin` | The only section where a line visibly draws itself, matching the "pipeline" visual's technical honesty |
 | Section 9 | `SplitTextPlugin` word stagger | The only per-word text reveal on the page, reserved for the closing statement |
 | Footer | Core `gsap.to`, opacity only | Pure fade, no transform at all — the quietest motion in the document, closing the page the way it opened calmly |
 | `/create` studio | `Draggable` with `bounds`/`liveSnap` (no inertia), `quickSetter` | Functional drag (crop/focal point), snapped and bounded rather than momentum-based, because precision matters more than feel in a workspace |
 | `/work/[slug]` | Core `gsap.to`, scale-from-center only | Deliberately the calmest page in the map, no plugin, contrast to the plugin-driven homepage |
+| Cursor (global) | `quickTo` trailing follow | Persistent across every route, never scroll-triggered — the one continuously-running tween in the whole map |
+| Loader (global, first load) | `CustomEase` custom curve | One-time bootstrap sequence, retired after first paint; never reused by any section |
+| Route transitions (global) | `clipPath` wipe timeline | The only technique that spans two different pages in a single tween |
+
+These three global rows plus the thirteen page/section rows above account
+for every animated context in the product. No technique appears twice.
 
 ### 3.1 Navigation (`home-nav`)
 
@@ -135,7 +188,12 @@ Layout: full-viewport pinned artwork per `PROJECT_BLUEPRINT.md` section 7.
 Wrapper height `~220dvh`, pin `start: "top top"`, `end: "+=120%"`,
 `scrub: 0.8`. One master timeline, scrubbed, with position-labelled
 segments. The pinned element itself (`home-s1-pin`) never animates; only
-its children do.
+its children do. The three-layer depth split below follows the layered
+parallax technique documented on Codrops ("The Never Ending Story:
+Building a Seamless Infinite Scroll Experience with GSAP & Lenis", May
+2026): each layer moves at a different scale/translate rate tied to the
+same scrub value, so the depth reads as physical separation rather than a
+single image scaling uniformly.
 
 | data-gsap | Element | Trigger / timing | Timeline behavior | Reduced-motion end-state |
 |---|---|---|---|---|
@@ -213,14 +271,19 @@ Layout: full-width live specimen with a slim control rail. Not pinned.
 Layout: horizontal gallery controlled by vertical scroll on desktop
 (the one horizontally-driven section on the homepage, per blueprint rule).
 Native scroll-snap on mobile, no GSAP horizontal pan below the tablet
-breakpoint.
+breakpoint. Signature technique researched from Codrops ("Creating a
+Thumbnail Flow Animation with GSAP MotionPath", Jun 2026): instead of
+cards translating in a straight line, each card's center point is placed
+along a shallow authored SVG path (a gentle arc, not a straight line) and
+`MotionPathPlugin` moves it along that path as the section scrubs —
+the gallery itself has a drawn trajectory instead of a flat track.
 
 | data-gsap | Element | Trigger / timing | Timeline behavior | Reduced-motion end-state |
 |---|---|---|---|---|
 | `home-s6-pin` | Pinned gallery wrapper (desktop only) | `ScrollTrigger` pin, `start: "top top"`, `end: "+=" + (trackWidth - viewportWidth)`, `scrub: 1` | Not animated directly | N/A, no pin; falls through to native scroll-snap track |
-| `home-s6-track` | Horizontal track | Same trigger as pin | `x: 0 -> -(trackWidth - viewportWidth)`, tied to scrub | Static, laid out as native horizontal scroll-snap list |
-| `home-s6-card-N` | Each project card (4-6 cards) | Position `"<"` relative to track tween, `stagger` not used (cards move as one rigid track) | Card artwork gets its own `autoAlpha` fade only when it crosses a progress threshold into the viewport window, via `ScrollTrigger.batch` scoped inside the same trigger | Visible immediately, laid out in scroll-snap order |
-| `home-s6-card-N-title`, `-tag` | Title and source-type tag per card | Child of card, position `"<"` | `from({ autoAlpha: 0, y: 6 })`, tied to the same batch reveal as the card artwork | Visible immediately |
+| `home-s6-path` | Authored SVG guide path (invisible, not rendered) | Defined once at mount, not animated | Reference path for `MotionPathPlugin`; a gentle arc spanning the track width | N/A |
+| `home-s6-card-N` | Each project card (4-6 cards) | `gsap.to(card, { motionPath: { path: "#home-s6-path", start: i / cardCount, end: (i + 1) / cardCount, align: "#home-s6-path" } })`, tied to the pin's scrub | Cards travel along the arc, each starting from a different point on the path so they fan out rather than stack | Static, laid out as a native horizontal scroll-snap list, no path |
+| `home-s6-card-N-title`, `-tag` | Title and source-type tag per card | Child of card, `position: "<"` | `from({ autoAlpha: 0, y: 6 })`, revealed via `ScrollTrigger.batch` once the card's path progress crosses 20% | Visible immediately |
 
 ### 3.8 Section 7 — The Generator (inline demo)
 
@@ -370,3 +433,23 @@ Run this per section before marking any implementation task complete:
   "entered the viewport window" inside a horizontally-panned track) needs
   a concrete pixel or percentage value once the track's real card count
   and widths are known. Placeholder logic only until then.
+- Typography (`PROJECT_BLUEPRINT.md` section 5) now specifies Cabinet
+  Grotesk, Switzer, and Azeret Mono from Fontshare. None of the three are
+  on Google Fonts, so `next/font/google` cannot load them. Implementation
+  needs `next/font/local` pointing at self-hosted `.woff2` files. Font
+  files were not downloaded as part of this research pass — downloading
+  binary assets requires the user's explicit go-ahead, which was out of
+  scope here. Whoever implements this fetches the family's chosen weights
+  from fontshare.com under its account, drops them in `app/fonts/`, and
+  wires `next/font/local` in `app/layout.tsx` in place of the current
+  `Geist`/`Geist_Mono` calls.
+- This document's second research pass (fonts, image techniques, the
+  cursor/loader/transition additions in global rules 10 to 13) was
+  grounded in three real sources checked during writing: gsap.com/showcase
+  (which plugin combinations actual award-winning sites ship),
+  tympanus.net/codrops (current, dated tutorials for the parallax-depth
+  and MotionPath-gallery techniques cited in sections 3.2 and 3.7), and
+  awwwards.com (confirmed that RISK by FLOT NOIR, a recent Site of the Day
+  nominee, appears in both the Awwwards recent-winners list and the GSAP
+  showcase's `ScrollTrigger, Observer` tag — the tech choices in this
+  document are not aspirational, they are what currently wins).
