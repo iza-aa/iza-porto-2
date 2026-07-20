@@ -21,5 +21,22 @@ describe("home page", () => {
     expect(
       screen.getByRole("navigation", { name: "Primary navigation" }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: "Pixels describe light. Type gives it a voice.",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", {
+        name: "Pixels describe light. Type gives it a voice.",
+      }),
+    ).toHaveAttribute("id", "process");
+
+    const headings = screen.getAllByRole("heading");
+    expect(headings.map((heading) => heading.textContent)).toEqual([
+      "Every image has a language.",
+      "Pixels describe light. Type gives it a voice.",
+    ]);
   });
 });
