@@ -62,8 +62,9 @@ Working visible copy:
 
 ### Desktop, 1024px and wider
 
-- The section wrapper reserves approximately `220dvh` for the later pinned
-  sequence.
+- The static section wrapper uses `100svh`. The later GSAP enhancement raises
+  it to approximately `220dvh` only after ScrollTrigger is active, preventing
+  an empty scroll tail when motion is unavailable.
 - The visual stage is `100dvh` and initially occupies the top of the wrapper.
 - Navigation is one line, no taller than `72px`, with wordmark left and links
   right.
