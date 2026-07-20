@@ -52,8 +52,10 @@
 .title {
   max-width: 11ch;
   margin: 0;
+  font-family: var(--font-cabinet-grotesk), var(--font-switzer), Arial,
+    sans-serif;
   font-size: clamp(3.75rem, 8vw, 7rem);
-  font-weight: 590;
+  font-weight: 700;
   letter-spacing: -0.07em;
   line-height: 0.88;
   text-wrap: balance;
@@ -79,7 +81,7 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .primaryAction {

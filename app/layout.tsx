@@ -1,16 +1,67 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const cabinetGrotesk = localFont({
+  variable: "--font-cabinet-grotesk",
+  src: [
+    {
+      path: "./fonts/cabinet-grotesk/CabinetGrotesk-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/cabinet-grotesk/CabinetGrotesk-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/cabinet-grotesk/CabinetGrotesk-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const switzer = localFont({
+  variable: "--font-switzer",
+  src: [
+    {
+      path: "./fonts/switzer/Switzer-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/switzer/Switzer-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/switzer/Switzer-Semibold.woff2",
+      weight: "600",
+      style: "normal",
+    },
+  ],
+  display: "swap",
+});
+
+const azeretMono = localFont({
+  variable: "--font-azeret-mono",
+  src: [
+    {
+      path: "./fonts/azeret-mono/AzeretMono-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/azeret-mono/AzeretMono-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -19,10 +70,14 @@ export const metadata: Metadata = {
     "Turn any photograph into a high-resolution typographic artwork in your browser.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body
+        className={`${cabinetGrotesk.variable} ${switzer.variable} ${azeretMono.variable}`}
+      >
         {children}
       </body>
     </html>
