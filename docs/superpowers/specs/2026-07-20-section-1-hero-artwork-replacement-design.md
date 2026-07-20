@@ -244,6 +244,8 @@ public/artworks/hero/typefield-composite.webp
 public/artworks/hero/typefield-bg.webp
 public/artworks/hero/typefield-mid.webp
 public/artworks/hero/typefield-fg.webp
+scripts/build-hero-artwork.mjs
+scripts/build-hero-artwork.test.mjs
 lib/hero-artwork.ts
 lib/hero-artwork.test.ts
 components/home/sections/distance-hero/distance-hero.module.css
@@ -272,6 +274,14 @@ Codex must also avoid GSAP integration, studio behavior, dependency changes,
 global typography changes, and any file Claude reports as actively owned. If a
 new collision appears, implementation pauses at the file boundary; no silent
 merge or overwrite is allowed.
+
+The artwork builder may use `sharp` already present in the installed Next.js
+toolchain, but `package.json` and `package-lock.json` remain unchanged. It must
+reuse a temporary JavaScript compilation of the existing `engine/sample-grid.ts`
+and `engine/glyph-field.ts` modules rather than introduce a second tonal or glyph
+mapping algorithm. Temporary compiled engine files are created only beneath the
+resolved workspace path `D:\iza-porto-2\tmp\hero-engine` and are removed after
+asset generation.
 
 ## 13. Verification
 
