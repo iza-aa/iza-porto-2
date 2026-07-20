@@ -103,6 +103,7 @@ export function FieldCanvas({
   return (
     <canvas
       ref={canvasRef}
+      data-gsap="studio-preview-canvas"
       className={bitmap ? "field-canvas is-ready" : "field-canvas"}
       role="img"
       aria-label={

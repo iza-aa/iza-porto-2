@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { decodeImageFile, validateImageFile } from "@/engine/browser-image";
 
 import { FieldCanvas } from "./field-canvas";
+import { focusGlow, useStudioMotion, type StudioPhase } from "./studio-motion";
 
 export function GeneratorStudio() {
   const [bitmap, setBitmap] = useState<ImageBitmap | null>(null);
@@ -16,6 +17,11 @@ export function GeneratorStudio() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const requestId = useRef(0);
+  const rootRef = useRef<HTMLElement | null>(null);
+  const uploadLabelRef = useRef<HTMLLabelElement | null>(null);
+
+  const phase: StudioPhase = loading ? "loading" : bitmap ? "ready" : "empty";
+  useStudioMotion({ rootRef, phase, hasError: Boolean(error) });
 
   useEffect(() => {
     return () => bitmap?.close();
@@ -73,8 +79,8 @@ export function GeneratorStudio() {
   }
 
   return (
-    <section className="studio-workbench" aria-label="TYPEFIELD generator">
-      <div className="preview-stage">
+    <section className="studio-workbench" aria-label="TYPEFIELD generator" ref={rootRef}>
+      <div className="preview-stage" data-gsap="studio-preview-stage">
         <FieldCanvas
           bitmap={bitmap}
           phrase={phrase}
@@ -83,18 +89,25 @@ export function GeneratorStudio() {
           invert={invert}
           onError={handleRenderError}
         />
-        {!bitmap && (
-          <div className="preview-empty" aria-hidden="true">
-            <span>Image</span>
-            <strong>{loading ? "Building the field" : "Your words will appear here"}</strong>
-          </div>
-        )}
+        <div className="preview-empty" data-gsap="studio-preview-empty" aria-hidden="true">
+          <span>Image</span>
+          <strong>Your words will appear here</strong>
+        </div>
+        <div className="preview-empty" data-gsap="studio-preview-loading" aria-hidden="true">
+          <span>Image</span>
+          <strong>Building the field</strong>
+        </div>
         {fileName && <p className="preview-file">{fileName}</p>}
       </div>
 
       <form className="studio-controls" onSubmit={(event) => event.preventDefault()}>
-        <div className="control-group upload-control">
-          <label className="control-label" htmlFor="image-upload">
+        <div className="control-group upload-control" data-gsap="studio-upload-control">
+          <label
+            className="control-label"
+            htmlFor="image-upload"
+            data-gsap="studio-upload-input-focus"
+            ref={uploadLabelRef}
+          >
             Choose image
           </label>
           <input
@@ -104,18 +117,25 @@ export function GeneratorStudio() {
             accept="image/jpeg,image/png,image/webp"
             aria-describedby={error ? "image-upload-error" : "image-upload-help"}
             onChange={handleFileChange}
+            onFocus={() => focusGlow(uploadLabelRef.current, true)}
+            onBlur={() => focusGlow(uploadLabelRef.current, false)}
           />
           <p className="control-help" id="image-upload-help">
             JPG, PNG, or WebP. Maximum 20MB.
           </p>
           {error && (
-            <p className="control-error" id="image-upload-error" role="alert">
+            <p
+              className="control-error"
+              id="image-upload-error"
+              role="alert"
+              data-gsap="studio-upload-error"
+            >
               {error}
             </p>
           )}
         </div>
 
-        <div className="control-group">
+        <div className="control-group" data-gsap="studio-phrase-control">
           <label className="control-label" htmlFor="field-phrase">
             Words in your image
           </label>
@@ -127,7 +147,7 @@ export function GeneratorStudio() {
           />
         </div>
 
-        <div className="control-row">
+        <div className="control-row" data-gsap="studio-control-density">
           <div className="control-heading">
             <label htmlFor="field-density">Density</label>
             <output htmlFor="field-density">{columns}</output>
@@ -143,7 +163,7 @@ export function GeneratorStudio() {
           />
         </div>
 
-        <div className="control-row">
+        <div className="control-row" data-gsap="studio-control-contrast">
           <div className="control-heading">
             <label htmlFor="field-contrast">Contrast</label>
             <output htmlFor="field-contrast">{contrast.toFixed(2)}</output>
@@ -159,7 +179,7 @@ export function GeneratorStudio() {
           />
         </div>
 
-        <label className="toggle-control" htmlFor="field-invert">
+        <label className="toggle-control" htmlFor="field-invert" data-gsap="studio-control-invert">
           <span>Invert tonal mapping</span>
           <input
             id="field-invert"
@@ -169,7 +189,9 @@ export function GeneratorStudio() {
           />
         </label>
 
-        <p className="privacy-note">Your image stays in your browser.</p>
+        <p className="privacy-note" data-gsap="studio-privacy-note">
+          Your image stays in your browser.
+        </p>
       </form>
     </section>
   );
