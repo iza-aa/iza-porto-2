@@ -781,7 +781,7 @@ git commit -m "feat: add section one editorial copy"
 - Produces: `DistanceHero(): React.JSX.Element`, labelled by `hero-title`.
 - Consumes: `HeroArtwork` and `HeroCopy` from Tasks 3 and 4.
 
-- [ ] **Step 1: Write the failing section contract test**
+- [x] **Step 1: Write the failing section contract test**
 
 Create `components/home/sections/distance-hero/distance-hero.test.tsx`:
 
@@ -823,7 +823,7 @@ describe("DistanceHero", () => {
 });
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run:
 
@@ -833,7 +833,7 @@ npm run test:run -- components/home/sections/distance-hero/distance-hero.test.ts
 
 Expected: FAIL because `distance-hero.tsx` does not exist.
 
-- [ ] **Step 3: Implement the static client boundary**
+- [x] **Step 3: Implement the static client boundary**
 
 Create `components/home/sections/distance-hero/hero-motion-root.tsx`:
 
@@ -866,7 +866,7 @@ export function HeroMotionRoot({ children }: HeroMotionRootProps) {
 The ref is intentionally unused in this static phase. Do not add an effect or
 animation import.
 
-- [ ] **Step 4: Implement the server-composed section**
+- [x] **Step 4: Implement the server-composed section**
 
 Create `components/home/sections/distance-hero/distance-hero.tsx`:
 
@@ -897,7 +897,7 @@ export function DistanceHero() {
 }
 ```
 
-- [ ] **Step 5: Add the visually hidden utility locally**
+- [x] **Step 5: Add the visually hidden utility locally**
 
 Append to `distance-hero.module.css`:
 
@@ -926,7 +926,7 @@ Append to `distance-hero.module.css`:
 }
 ```
 
-- [ ] **Step 6: Verify GREEN and commit**
+- [x] **Step 6: Verify GREEN and commit**
 
 Run:
 
