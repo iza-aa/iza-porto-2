@@ -119,10 +119,12 @@ git commit -m "feat: register section two comparison artwork"
 Create `components/home/sections/photo-rewritten/comparison-frame.test.tsx`:
 
 ```tsx
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 
 import { ComparisonFrame, formatComparisonValue } from "./comparison-frame";
+
+afterEach(cleanup);
 
 describe("ComparisonFrame", () => {
   it("renders an aligned 50/50 comparison with native range semantics", () => {
