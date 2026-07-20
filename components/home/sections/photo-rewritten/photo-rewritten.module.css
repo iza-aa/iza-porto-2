@@ -1,0 +1,80 @@
+.frame {
+  --comparison-position: 50%;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.image,
+.sourceClip,
+.range,
+.divider,
+.dividerLine {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.sourceClip {
+  clip-path: inset(0 calc(100% - var(--comparison-position)) 0 0);
+}
+
+.range {
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+}
+
+.divider {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dividerLine {
+  right: auto;
+  left: var(--comparison-position);
+  width: 1px;
+  background: var(--signal);
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  left: clamp(24px, var(--comparison-position), calc(100% - 24px));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
+  background: var(--signal);
+  transform: translate(-50%, -50%);
+}
+
+.handle::before,
+.handle::after {
+  width: 1px;
+  height: 12px;
+  background: var(--paper-raised);
+  content: "";
+}
+
+.handle::before {
+  transform: translateX(-3px);
+}
+
+.handle::after {
+  position: absolute;
+  transform: translateX(3px);
+}
+
+.range:focus-visible ~ .divider .handle {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
