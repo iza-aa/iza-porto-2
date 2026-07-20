@@ -4,6 +4,9 @@ import { HERO_ARTWORK } from "./hero-artwork";
 
 describe("HERO_ARTWORK", () => {
   it("defines the registered composite and three depth layers", () => {
+    expect(HERO_ARTWORK.source).toBe(
+      "/artworks/hero/typefield-source.webp",
+    );
     expect(HERO_ARTWORK.composite).toBe(
       "/artworks/hero/typefield-composite.webp",
     );
@@ -29,8 +32,8 @@ describe("HERO_ARTWORK", () => {
   it("keeps one registered source size and explicit focal positions", () => {
     expect(HERO_ARTWORK.sourceSize).toEqual({ width: 2400, height: 1600 });
     expect(HERO_ARTWORK.focalPosition).toEqual({
-      desktop: "58% 48%",
-      mobile: "62% 44%",
+      desktop: "68% 46%",
+      mobile: "70% 46%",
     });
   });
 });

@@ -1,4 +1,5 @@
 export const HERO_ARTWORK = {
+  source: "/artworks/hero/typefield-source.webp",
   composite: "/artworks/hero/typefield-composite.webp",
   layers: [
     {
@@ -19,8 +20,8 @@ export const HERO_ARTWORK = {
   ],
   sourceSize: { width: 2400, height: 1600 },
   focalPosition: {
-    desktop: "58% 48%",
-    mobile: "62% 44%",
+    desktop: "68% 46%",
+    mobile: "70% 46%",
   },
 } as const;
 
