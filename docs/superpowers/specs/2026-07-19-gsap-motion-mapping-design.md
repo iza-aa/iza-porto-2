@@ -436,10 +436,11 @@ Run this per section before marking any implementation task complete:
 - Typography is implemented, not just specified: `app/fonts/{cabinet-
   grotesk,switzer,azeret-mono}/*.woff2` (fetched from Fontshare's public
   CDN, `api.fontshare.com/v2/css`) are wired through `next/font/local` in
-  `app/layout.tsx`, replacing the `Geist`/`Geist_Mono` calls. `.hero-title`
-  in `app/globals.css` uses `var(--font-cabinet-grotesk)` at weight 700;
-  body text uses `var(--font-switzer)`; every prior `var(--font-geist-
-  mono)` reference now reads `var(--font-azeret-mono)`. Only the Regular/
+  `app/layout.tsx`, replacing the `Geist`/`Geist_Mono` calls. The homepage
+  `.title` in `distance-hero.module.css` and `.studio-intro h1` in
+  `app/globals.css` use `var(--font-cabinet-grotesk)` at weight 700; body
+  text uses `var(--font-switzer)`; every prior `var(--font-geist-mono)`
+  reference now reads `var(--font-azeret-mono)`. Only the Regular/
   Medium/(Semibold or Bold) weights fetched for this pass are on disk —
   add more weights from Fontshare the same way if a section needs one.
 - This document's second research pass (fonts, image techniques, the
