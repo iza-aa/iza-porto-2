@@ -7,3 +7,21 @@ import { vi } from "vitest";
 vi.mock("next/font/local", () => ({
   default: () => ({ variable: "--font-mock" }),
 }));
+
+// jsdom doesn't implement matchMedia. GSAP's ScrollTrigger calls it
+// unconditionally the moment it's registered (module import time, before
+// any per-test vi.stubGlobal runs), so a default stub must exist globally.
+// Individual tests still override this via vi.stubGlobal for their own
+// prefersReducedMotion() checks at runtime.
+if (typeof window !== "undefined" && typeof window.matchMedia !== "function") {
+  window.matchMedia = ((query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+}
