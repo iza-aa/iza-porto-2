@@ -48,7 +48,8 @@ export function useSiteNavigationMotion(rootRef: RefObject<HTMLElement | null>):
     const listeners = links.map((link) => {
       const handler = () => {
         if (indicator) {
-          moveIndicatorTo(indicator, root, link, reduced);
+          const reference = (indicator.offsetParent as HTMLElement | null) ?? root;
+          moveIndicatorTo(indicator, reference, link, reduced);
         }
       };
       link.addEventListener("pointerenter", handler);

@@ -31,7 +31,6 @@
   gap: clamp(16px, 2.5vw, 32px);
   color: var(--ink-soft);
   font-size: 0.875rem;
-  filter: url(#nav-goo);
 }
 
 .links a {
@@ -49,11 +48,13 @@
   position: absolute;
   top: 50%;
   left: 0;
+  z-index: 0;
   height: 32px;
   transform: translateY(-50%);
   border-radius: var(--radius-control);
   background: var(--signal);
   opacity: 0;
+  filter: url(#nav-goo);
   pointer-events: none;
 }
 
@@ -63,11 +64,8 @@
     height: 64px;
   }
 
-  .links {
-    filter: none;
-  }
-
-  .links > a {
+  .links > a,
+  .indicator {
     display: none;
   }
 }

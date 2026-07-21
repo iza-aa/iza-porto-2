@@ -31,7 +31,9 @@ export function SiteNavigation() {
             in="blur"
             mode="matrix"
             values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"
+            result="goo"
           />
+          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
         </filter>
       </svg>
       <Link className={styles.mark} href="/" data-gsap="home-nav-mark">
