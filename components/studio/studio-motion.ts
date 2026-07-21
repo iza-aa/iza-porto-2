@@ -3,6 +3,10 @@
 import { useEffect, useRef, type RefObject } from "react";
 import gsap from "gsap";
 
+import { prefersReducedMotion } from "@/lib/motion";
+
+export { prefersReducedMotion };
+
 export type StudioPhase = "empty" | "loading" | "ready";
 
 interface UseStudioMotionOptions {
@@ -34,13 +38,6 @@ const ENTRANCE_HOOKS = [
   HOOK.invert,
   HOOK.privacy,
 ];
-
-export function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-    return false;
-  }
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 export function useStudioMotion({ rootRef, phase, hasError }: UseStudioMotionOptions): void {
   const reducedMotion = useRef(prefersReducedMotion());
