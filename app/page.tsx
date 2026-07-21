@@ -1,13 +1,11 @@
 import { SiteNavigation } from "@/components/home/navigation/site-navigation";
-import { DistanceHero } from "@/components/home/sections/distance-hero/distance-hero";
-import { PhotoRewritten } from "@/components/home/sections/photo-rewritten/photo-rewritten";
+import { TheBlank } from "@/components/home/sections/the-blank/the-blank";
 
 export default function Page() {
   return (
     <main>
       <SiteNavigation />
-      <DistanceHero />
-      <PhotoRewritten />
+      <TheBlank />
     </main>
   );
 }
