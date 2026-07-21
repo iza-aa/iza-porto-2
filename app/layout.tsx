@@ -81,6 +81,7 @@ export default function RootLayout({
         className={`${cabinetGrotesk.variable} ${switzer.variable} ${azeretMono.variable}`}
       >
         {children}
+        <div className="grain-overlay" aria-hidden="true" />
         <CursorBlob />
       </body>
     </html>
