@@ -1,9 +1,9 @@
 export const COLOR_TOKENS = {
-  paper: "#f2f1ed",
-  paperRaised: "#faf9f6",
+  paper: "#ece6dc",
+  paperRaised: "#f5f1e9",
   ink: "#161616",
-  inkSoft: "#5e5d59",
-  line: "#d8d6d0",
+  inkSoft: "#5c564d",
+  line: "#dcd4c6",
   signal: "#c93624",
   error: "#a92d25",
   success: "#23664d",

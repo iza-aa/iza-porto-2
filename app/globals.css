@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f2f1ed;
-  --paper-raised: #faf9f6;
+  --paper: #ece6dc;
+  --paper-raised: #f5f1e9;
   --ink: #161616;
-  --ink-soft: #5e5d59;
-  --line: #d8d6d0;
+  --ink-soft: #5c564d;
+  --line: #dcd4c6;
   --signal: #c93624;
   --signal-hover: #ae2e1f;
   --signal-active: #98271b;
