@@ -4,6 +4,7 @@ import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 
 import { prefersReducedMotion } from "@/lib/motion";
+import { DURATION, EASE, INDICATOR_BASE_WIDTH } from "@/lib/motion-tokens";
 
 const INDICATOR_SELECTOR = '[data-gsap="home-nav-indicator"]';
 const MARK_SELECTOR = '[data-gsap="home-nav-mark"]';
@@ -18,18 +19,19 @@ export function moveIndicatorTo(
   const rootBox = root.getBoundingClientRect();
   const linkBox = link.getBoundingClientRect();
   const x = linkBox.left - rootBox.left;
+  const scaleX = linkBox.width / INDICATOR_BASE_WIDTH;
 
   if (reduced) {
-    gsap.set(indicator, { x, width: linkBox.width, opacity: 1 });
+    gsap.set(indicator, { x, scaleX, opacity: 1 });
     return;
   }
 
   gsap.to(indicator, {
     x,
-    width: linkBox.width,
+    scaleX,
     opacity: 1,
-    duration: 0.35,
-    ease: "elastic.out(1, 0.6)",
+    duration: DURATION.quick + 0.05,
+    ease: EASE.elasticSnap,
   });
 }
 

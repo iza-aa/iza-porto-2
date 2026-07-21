@@ -49,8 +49,10 @@
   top: 50%;
   left: 0;
   z-index: 0;
+  width: 100px;
   height: 32px;
   transform: translateY(-50%);
+  transform-origin: left center;
   border-radius: var(--radius-control);
   background: var(--signal);
   opacity: 0;

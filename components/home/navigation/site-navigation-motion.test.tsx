@@ -24,7 +24,7 @@ describe("moveIndicatorTo", () => {
 
     expect(setSpy).toHaveBeenCalledWith(
       indicator,
-      expect.objectContaining({ x: 40, width: 80, opacity: 1 }),
+      expect.objectContaining({ x: 40, scaleX: 0.8, opacity: 1 }),
     );
     setSpy.mockRestore();
   });
@@ -41,7 +41,7 @@ describe("moveIndicatorTo", () => {
 
     expect(toSpy).toHaveBeenCalledWith(
       indicator,
-      expect.objectContaining({ x: 120, width: 64, opacity: 1 }),
+      expect.objectContaining({ x: 120, scaleX: 0.64, opacity: 1 }),
     );
     toSpy.mockRestore();
   });

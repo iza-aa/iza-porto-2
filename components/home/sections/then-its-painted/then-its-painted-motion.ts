@@ -51,6 +51,12 @@ export function useThenItsPaintedMotion(rootRef: RefObject<HTMLElement | null>):
         type: "x,y",
         bounds: root,
         inertia: false,
+        onDragStart() {
+          gsap.to(swatch, { scale: 1.15, duration: 0.15, ease: "power2.out" });
+        },
+        onDragEnd() {
+          gsap.to(swatch, { scale: 1, duration: 0.2, ease: "power2.out" });
+        },
         onRelease() {
           const swatchBox = swatch.getBoundingClientRect();
           const fillBox = fill?.getBoundingClientRect();
