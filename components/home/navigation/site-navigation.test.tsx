@@ -4,27 +4,30 @@ import { describe, expect, it } from "vitest";
 import { SiteNavigation } from "./site-navigation";
 
 describe("SiteNavigation", () => {
-  it("renders one named navigation with the approved destinations", () => {
+  it("renders one named navigation with the IZA BLANK destinations", () => {
     const { container } = render(<SiteNavigation />);
 
     expect(
       screen.getByRole("navigation", { name: "Primary navigation" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "TYPEFIELD" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "IZA BLANK" })).toHaveAttribute(
       "href",
       "/",
     );
-    expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "How It Molds" })).toHaveAttribute(
       "href",
-      "#work",
+      "#mold",
     );
-    expect(screen.getByRole("link", { name: "Process" })).toHaveAttribute(
+    expect(
+      screen.getByRole("link", { name: "Then It's Painted" }),
+    ).toHaveAttribute("href", "#paint");
+    expect(screen.getByRole("link", { name: "One of One" })).toHaveAttribute(
       "href",
-      "#process",
+      "#rarity",
     );
-    expect(screen.getByRole("link", { name: "Create" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Unbox It" })).toHaveAttribute(
       "href",
-      "/create",
+      "#unbox",
     );
 
     expect(
@@ -34,9 +37,11 @@ describe("SiteNavigation", () => {
     ).toEqual([
       "home-nav-root",
       "home-nav-mark",
-      "home-nav-link-work",
-      "home-nav-link-process",
-      "home-nav-cta",
+      "home-nav-indicator",
+      "home-nav-link-mold",
+      "home-nav-link-paint",
+      "home-nav-link-rarity",
+      "home-nav-link-unbox",
     ]);
   });
 });
