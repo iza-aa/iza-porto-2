@@ -1,5 +1,5 @@
 .root {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
   z-index: var(--layer-nav);
   display: flex;
@@ -9,6 +9,9 @@
   height: 72px;
   margin-inline: auto;
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .gooDefs {
