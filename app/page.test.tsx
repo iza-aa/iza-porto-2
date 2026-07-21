@@ -4,16 +4,23 @@ import { describe, expect, it } from "vitest";
 import Page from "./page";
 
 describe("home page", () => {
-  it("presents the IZA BLANK nav and hero", () => {
+  it("presents the full IZA BLANK narrative in order", () => {
     render(<Page />);
 
     expect(
       screen.getByRole("navigation", { name: "Primary navigation" }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(
-      screen.getByRole("heading", { name: "Every figure starts as a blank." }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "The Blank" })).toBeInTheDocument();
+
+    const headings = screen.getAllByRole("heading").map((heading) => heading.textContent);
+    expect(headings).toEqual([
+      "Every figure starts as a blank.",
+      "Choose a mold.",
+      "Pick up the paint.",
+      "No two alike.",
+      "Unbox it.",
+    ]);
+
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 });
