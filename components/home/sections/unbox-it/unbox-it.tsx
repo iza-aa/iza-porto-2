@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "motion/react";
 import { useRef } from "react";
 
 import { useUnboxItMotion } from "./unbox-it-motion";
 import styles from "./unbox-it.module.css";
+
+const MotionLink = motion.create(Link);
 
 export function UnboxIt() {
   const rootRef = useRef<HTMLElement>(null);
@@ -27,9 +30,16 @@ export function UnboxIt() {
         <div className={styles.flapLeft} data-gsap="home-s5-flap-left" />
         <div className={styles.flapRight} data-gsap="home-s5-flap-right" />
       </div>
-      <Link className={styles.cta} href="/studio" data-gsap="home-s5-cta">
+      <MotionLink
+        className={styles.cta}
+        href="/studio"
+        data-gsap="home-s5-cta"
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.96 }}
+        transition={{ type: "spring", duration: 0.5, bounce: 0.2 }}
+      >
         Open your box
-      </Link>
+      </MotionLink>
     </section>
   );
 }
