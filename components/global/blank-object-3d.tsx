@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ElementRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { MeshDistortMaterial, Sphere } from "@react-three/drei";
 import gsap from "gsap";
@@ -18,7 +18,7 @@ const SIGNAL_COLOR = new THREE.Color("#c93624");
 
 function BlankMesh() {
   const meshRef = useRef<THREE.Mesh>(null);
-  const materialRef = useRef<InstanceType<typeof MeshDistortMaterial>>(null);
+  const materialRef = useRef<ElementRef<typeof MeshDistortMaterial>>(null);
   const progressRef = useRef(0);
 
   useEffect(() => {
@@ -60,13 +60,21 @@ function BlankMesh() {
   );
 }
 
+function subscribeNoop() {
+  return () => {};
+}
+
+function getMountedSnapshot() {
+  return true;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export function BlankObject3D() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(subscribeNoop, getMountedSnapshot, getServerSnapshot);
 
   useEffect(() => {
     const container = containerRef.current;
