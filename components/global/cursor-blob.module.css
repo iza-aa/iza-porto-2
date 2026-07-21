@@ -1,0 +1,12 @@
+.dot {
+  position: fixed;
+  top: -6px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--signal);
+  pointer-events: none;
+  z-index: var(--layer-overlay);
+  mix-blend-mode: multiply;
+}

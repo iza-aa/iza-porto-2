@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 
+import { CursorBlob } from "@/components/global/cursor-blob";
+
 import "./globals.css";
 
 const cabinetGrotesk = localFont({
@@ -79,6 +81,7 @@ export default function RootLayout({
         className={`${cabinetGrotesk.variable} ${switzer.variable} ${azeretMono.variable}`}
       >
         {children}
+        <CursorBlob />
       </body>
     </html>
   );
