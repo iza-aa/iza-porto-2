@@ -65,9 +65,9 @@ const azeretMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "TYPEFIELD | Images rewritten as type",
+  title: "IZA BLANK — Mold, paint, and export your own 3D figure",
   description:
-    "Turn any photograph into a high-resolution typographic artwork in your browser.",
+    "An online generator for one-of-one 3D designer-toy figures. Mold a shape, paint it, and export it — right in your browser.",
 };
 
 export default function RootLayout({
