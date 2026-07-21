@@ -36,8 +36,8 @@ describe("TYPEFIELD typography boundary", () => {
         "components",
         "home",
         "sections",
-        "distance-hero",
-        "distance-hero.module.css",
+        "the-blank",
+        "the-blank.module.css",
       ),
       "utf8",
     );
