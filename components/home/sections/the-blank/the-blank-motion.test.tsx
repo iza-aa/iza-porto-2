@@ -40,7 +40,7 @@ describe("useTheBlankMotion", () => {
     const contextSpy = vi
       .spyOn(gsap, "context")
       .mockImplementation((func) => {
-        func?.();
+        func?.({} as never);
         return { revert: revertSpy } as unknown as ReturnType<typeof gsap.context>;
       });
 

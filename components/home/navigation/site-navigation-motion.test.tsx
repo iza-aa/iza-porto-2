@@ -53,7 +53,7 @@ function NavFixture() {
 
   return (
     <nav ref={rootRef} data-gsap="home-nav-root">
-      <a href="/" data-gsap="home-nav-mark">IZA BLANK</a>
+      <a href="#top" data-gsap="home-nav-mark">IZA BLANK</a>
       <span data-gsap="home-nav-indicator" />
       <a href="#mold" data-gsap="home-nav-link-mold">How It Molds</a>
     </nav>
@@ -79,7 +79,7 @@ describe("useSiteNavigationMotion", () => {
     const contextSpy = vi
       .spyOn(gsap, "context")
       .mockImplementation((func) => {
-        func?.();
+        func?.({} as never);
         return { revert: revertSpy } as unknown as ReturnType<typeof gsap.context>;
       });
 
