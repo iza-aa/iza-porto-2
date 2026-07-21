@@ -1,0 +1,23 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(calc(100% - 40px), 1440px);
+  margin-inline: auto;
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.mark {
+  font-family: var(--font-azeret-mono), monospace;
+  letter-spacing: 0.08em;
+}
+
+.note {
+  font-family: var(--font-switzer), Arial, sans-serif;
+}
