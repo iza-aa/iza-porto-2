@@ -1,0 +1,15 @@
+.stage {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 5;
+  width: 50%;
+  height: 100dvh;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .stage {
+    display: none;
+  }
+}
