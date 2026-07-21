@@ -73,20 +73,44 @@ Examples: "EVERY FIGURE STARTS AS A BLANK" (S1), "CHOOSE A MOLD" (S2), "PICK UP 
 - `GLTFExporter` for client-side `.glb` export.
 - GSAP (existing install) continues to own all UI-chrome-level motion (nav, buttons, loader, scroll narrative) — GSAP and R3F/Three.js coexist; GSAP never touches the WebGL scene graph directly, R3F/Three.js owns the 3D canvas.
 
-## 8. Non-goals / explicit exclusions
+## 8. Asset production plan
+
+Gap check prompted directly by the user: Awwwards' own published judging weights are Design 40% (explicitly includes "images"), Usability 30%, Creativity 20%, Content 10% — imagery is the single largest scored line item, and 2026 award-winning sites lean on full-bleed hero renders with scroll-triggered parallax reveals, not stock photos in a centered box. Section 4-7 above were motion-complete but asset-light. This section closes that gap.
+
+**Principle: every visual asset is a genuine render from the real generator engine, or a hand-authored vector — never a stock photo, never an AI-generated image.** Same "real output, not placeholder" discipline the prior engine work followed.
+
+**Asset inventory:**
+
+| Asset | Section | Source |
+|---|---|---|
+| "The Blank" hero render | S1 | Offline render of the base (unpainted) procedural mesh, full-bleed, clipped by viewport edge |
+| 4 archetype renders (chibi/slender/chunky/blob) | S2 | Offline renders of each base-mesh variant from Approach C's geometry system |
+| Before/after painted render pair | S3 | Offline renders of the same mesh, neutral vs. one accent material applied |
+| Blind-box package | S5 | Hand-authored SVG (bezier panel/flap paths) — no 3D engine dependency, buildable independently of the generator |
+| OG/social preview + favicon | global | Cropped/downscaled derivative of the S1 hero render |
+| Background grain/material texture | global | Procedural — `feTurbulence` SVG filter or canvas-noise-generated tileable PNG, not a stock texture |
+
+**Production method:** hero/section renders depend on the procedural geometry system (Approach C: `three-bvh-csg` unions + metaball blending) existing first, even in prototype form. Once it exists, stills are captured **offline** by driving the real Three.js scene in a headless context (Puppeteer or Node canvas) and saving `renderer.domElement` to PNG/WebP at high resolution — a scripted, repeatable step, not a one-off manual export. This is a real build-order dependency: asset capture cannot start before the base geometry prototype exists, and the eventual implementation plan must schedule "geometry prototype + shape-language tuning" before "hero asset capture."
+
+**Placement/composition rules** (grounded in the research above, not just asserted):
+- Full-bleed: hero and section renders are intentionally clipped by the viewport/section edge, never contained in a centered rounded card.
+- Asymmetric ratio: renders occupy roughly 55-65% of the section's width/height, offset to one side, with the remainder left as deliberate neutral "raw material" negative space — never a rigid centered 50/50 split, which is what makes a site read as templated.
+- Depth layering: the render and any secondary decorative elements (paint-drop particles, grain overlay) scroll at different rates via GSAP ScrollTrigger scrub, creating real parallax depth rather than a flat static image.
+
+## 9. Non-goals / explicit exclusions
 
 - No `/work` portfolio archive of unrelated past projects — this is a single-project site.
 - No literal recreation of any specific trademarked character (e.g., Labubu) — genre/aesthetic reference only, procedurally generated, never a copy of a specific copyrighted design.
 - No full custom-cursor replacement (accessibility risk) — only the secondary trailing blob dot.
 - No second brand accent color — chrome stays to one paint-red; palette variety is a generator feature for the end user's own figure, not site branding.
 
-## 9. Open risks
+## 10. Open risks
 
 1. Shape-language tuning (making procedural CSG/metaball output read as "charming toy" rather than "abstract blob") is a real design risk flagged in the original Approach C research — needs a prototype/tuning pass before the S2 morph-cycle demo can use real output instead of the placeholder SVG mockups built during this brainstorm.
 2. `three-bvh-csg` requires two-manifold (watertight) input geometry — primitive generation must guarantee this or unions will fail; to be verified during implementation.
 3. WebGL hero (S1/S3) vs. lighter SVG/CSS treatment is an implementation-time performance call, not decided here — S1 is specified as SVG-only by design (cheap, no WebGL needed for the very first paint), S3 may use either an SVG clip-path or a WebGL shader lerp depending on whether that section already has a live canvas mounted.
 
-## 10. Acceptance criteria
+## 11. Acceptance criteria
 
 - [ ] Every homepage section has exactly one GSAP signature technique, none repeated across sections (rule carried forward unchanged).
 - [ ] Site chrome uses exactly one accent color; no second brand accent introduced anywhere outside the generator's own user-facing palette controls.
@@ -94,3 +118,5 @@ Examples: "EVERY FIGURE STARTS AS A BLANK" (S1), "CHOOSE A MOLD" (S2), "PICK UP 
 - [ ] `.glb` export works client-side with no server round-trip.
 - [ ] No literal reproduction of any specific trademarked toy character.
 - [ ] Reduced-motion and `autoAlpha`/`opacity` accessibility rules from the retained GSAP methodology are honored in every new component.
+- [ ] Every section's primary visual is a real engine render or hand-authored vector — zero stock photography, zero AI-generated imagery, anywhere on the site.
+- [ ] Hero and section renders are full-bleed and asymmetrically placed (55-65% asset / remainder negative space), not centered in a symmetric box.
