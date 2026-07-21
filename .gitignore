@@ -9,3 +9,4 @@ npm-debug.log*
 .worktrees/
 .claude/settings.local.json
 .claude/launch.json
+.superpowers/
